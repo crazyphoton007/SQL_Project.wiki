@@ -1,37 +1,68 @@
-my_ref <- rbind(data.table(c=c('stage','stage','stage','stage','stage','stage','stage','stage','stage','stage','stage'),
-                           k=c('Pre-Screening','Screening 0','Screening 1','Screening 2','Pre-Commercial 0','Pre-Commercial 1','Pre-Commercial 2','Pre-Commercial 2.5','Pre-Commercial 3','Pre-Commercial 4','Commercial'),
-                           v=c('PSC','SC0','SC1','SC2','PS0','PS1','PS2','PS2.5','PS3','PS4','CM'),
-                           # v=c('PSC','S0','S1','S2','P0','P1','P2','P2.5','P3','P4','CM'),
-                           r=1:11
-),
-data.table(c=c('regional_hub','regional_hub','regional_hub','regional_hub','regional_hub'),
-           k=c('Asia Pacific','Europe Middle East Africa','Latin America','North America','South America'),
-           v=c('AP','EMEA','LA','NA','SA'), # South America may not be needed
-           r=1:5
-),
-data.table(c=c('answermethod','answermethod','answermethod','answermethod','answermethod'),
-           k=c('Predicted','System Calculated','equipment Generated','Image Analysis Generated','User Collected'),
-           v=c('P','S','E','I','U'),
-           r=1:5)
-)
-# data.table(c=c('region','region','region','region','region','region','region','region','region'),
-#            k=c('US','North America','Brazil','Africa','Asia','EME','LAS','LAN','Canada'),
-#            v=c('North America','North America','Brazil','Africa','Asia','EME','LAS','LAN','North America')
-#            )
+# previous previous year data:2021
+if(length(file_name_previous_previous) == 0) {
+  df.previous.previous <- df[0, ]
+} else {
+  df.previous.previous <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_previous,
+              stringsAsFactors = F))
+}
+ 
+df.previous.previous <- df.previous.previous[Yld_Diff_Less100_flag == T]
+ 
+# previous 4 year data:2020
+if(length(file_name_previous_4years) == 0) {
+  df.previous.4years <- df[0, ]
+} else {
+  df.previous.4years <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_4years,
+              stringsAsFactors = F))
+}
+ 
+df.previous.4years <- df.previous.4years[Yld_Diff_Less100_flag == T]
+ 
+# previous 5 year data:2019
+if(length(file_name_previous_5years) == 0) {
+  df.previous.5years <- df[0, ]
+} else {
+  df.previous.5years <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_5years,
+              stringsAsFactors = F))
+}
+ 
+df.previous.5years <- df.previous.5years[Yld_Diff_Less100_flag == T]
+ 
+ 
+df.five.years <- df %>% 
+  select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C) %>% 
+  bind_rows(
+    df.previous %>% 
+      select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
+  ) %>% 
+  bind_rows(
+    df.previous.previous %>% 
+      select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
+  ) %>%
+  bind_rows(
+    df.previous.4years %>% 
+      select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
+  ) %>%
+  bind_rows(
+    df.previous.5years %>% 
+      select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
+  )
+df.five.years.d.p <- df.five.years[BRAND_GROUP_H == 'Dekalb' & BRAND_GROUP_C == 'Pioneer',]
+  
+ 
+df.rm.five.years.d.p <- generate_summary_tables(df.five.years.d.p, "Prod_RM_Group")
+```
 
 
-trait_dt <- rbind(data.table(
-  crop=c('Cotton','Cotton','Cotton'),
-  questioncode=c('LP','LYLD_BE','SDCYLD_BE')
-),
-data.table(
-  crop=c('OSR-Canola','OSR-Canola','OSR-Canola'),
-  questioncode=c('MST_BE','TWT','GYLD_BE')
-),
-data.table(
-  crop=c('Wheat','Wheat','Wheat'),
-  # questioncode=c('MST_SA','TWT_SA','GYLD_SA')
-  questioncode=c('MST','TWT_BE','GYLD_BE')
 
-)
-)
+
+
+Quitting from lines 933-992 (commercial-report_rm2_2_with_comment.Rmd) 
+Error in getindex(x, names(x)[xcols]) : 
+  Internal error: index 'BRAND_GROUP_CBRAND_GROUP_H' exists but is invalid
