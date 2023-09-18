@@ -1,32 +1,57 @@
-R version 3.5.3 (2019-03-11)
-Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 18.04.2 LTS
+#!/bin/bash
 
-Matrix products: default
-BLAS: /usr/lib/x86_64-linux-gnu/atlas/libblas.so.3.10.3
-LAPACK: /usr/lib/x86_64-linux-gnu/atlas/liblapack.so.3.10.3
+Rscript -e "install.packages('remotes'); library(remotes)"
 
-locale:
- [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8     LC_MONETARY=en_US.UTF-8   
- [6] LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                  LC_ADDRESS=C               LC_TELEPHONE=C            
-[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+Rscript -e "remotes::install_version('ggpubr', '0.4.0')"
+Rscript -e "remotes::install_version('kableExtra', '1.2.1')"
+Rscript -e "remotes::install_version('gridExtra', '2.3')"
+Rscript -e "remotes::install_version('xtable', '1.8-4')"
+Rscript -e "remotes::install_version('bit64', '0.9-7')"
+Rscript -e "remotes::install_version('bit', '1.1-14')"
+Rscript -e "remotes::install_version('data.table', '1.12.8')"
+Rscript -e "remotes::install_version('readxl', '1.3.1')"
+Rscript -e "remotes::install_version('tinytex', '0.26')"
+Rscript -e "remotes::install_version('forcats', '0.4.0')"
+Rscript -e "remotes::install_version('stringr', '1.4.0')"
+Rscript -e "remotes::install_version('dplyr', '1.0.2')"
+Rscript -e "remotes::install_version('purrr', '0.3.2')"
+Rscript -e "remotes::install_version('readr', '1.3.1')"
+Rscript -e "remotes::install_version('tidyr', '1.1.2')"
+Rscript -e "remotes::install_version('tibble', '3.0.3')"
+Rscript -e "remotes::install_version('ggplot2', '3.1.1')"
+Rscript -e "remotes::install_version('tidyverse', '1.2.1')"
+Rscript -e "remotes::install_version('aws.s3', '0.3.21')"
+Rscript -e "remotes::install_version('rmarkdown', '1.12')"
+Rscript -e "remotes::install_version('lubridate', '1.7.4')"
+Rscript -e "remotes::install_version('assertthat', '0.2.1')"
+Rscript -e "remotes::install_version('aws.signature', '0.4.4')"
+Rscript -e "remotes::install_version('cellranger', '1.1.0')"
+Rscript -e "remotes::install_version('plyr', '1.8.4')"
+Rscript -e "remotes::install_version('backports', '1.1.4')"
+Rscript -e "remotes::install_version('evaluate', '0.13')"
+Rscript -e "remotes::install_version('httr', '1.4.0')"
+Rscript -e "remotes::install_version('pillar', '1.4.6')"
+Rscript -e "remotes::install_version('rlang', '0.4.7')"
+Rscript -e "remotes::install_version('curl', '3.3')"
+Rscript -e "remotes::install_version('car', '3.0-2')"
+Rscript -e "remotes::install_version('foreign', '0.8-71')"
+Rscript -e "remotes::install_version('broom', '0.7.0')"
+Rscript -e "remotes::install_version('xfun', '0.6')"
+Rscript -e "remotes::install_version('rio', '0.5.16')"
+Rscript -e "remotes::install_version('crayon', '1.3.4')"
+Rscript -e "remotes::install_version('jsonlite', '1.6')"
+Rscript -e "remotes::install_version('lifecycle', '0.2.0')"
+Rscript -e "remotes::install_version('magrittr', '1.5')"
+Rscript -e "remotes::install_version('zip', '2.0.1')"
+Rscript -e "remotes::install_version('carData', '3.0-2')"
+Rscript -e "remotes::install_version('cli', '1.1.0')"
+Rscript -e "remotes::install_version('stringi', '1.4.3')"
+Rscript -e "remotes::install_version('xml2', '1.2.0')"
+Rscript -e "remotes::install_version('vctrs', '0.3.4')"
+Rscript -e "remotes::install_version('openxlsx', '4.1.0')"
+Rscript -e "remotes::install_version('hms', '0.4.2')"
+Rscript -e "remotes::install_version('rstatix', '0.6.0')"
+Rscript -e "remotes::install_version('rvest', '0.3.3')"
+Rscript -e "remotes::install_version('knitr', '1.22')"
+Rscript -e "remotes::install_version('haven', '2.1.0')"
 
-attached base packages:
-[1] grid      stats     graphics  grDevices utils     datasets  methods   base     
-
-other attached packages:
- [1] ggpubr_0.4.0      kableExtra_1.2.1  gridExtra_2.3     xtable_1.8-4      bit64_0.9-7       bit_1.1-14        data.table_1.12.8
- [8] readxl_1.3.1      tinytex_0.26      forcats_0.4.0     stringr_1.4.0     dplyr_1.0.2       purrr_0.3.2       readr_1.3.1      
-[15] tidyr_1.1.2       tibble_3.0.3      ggplot2_3.1.1     tidyverse_1.2.1   aws.s3_0.3.21     rmarkdown_1.12   
-
-loaded via a namespace (and not attached):
- [1] Rcpp_1.0.1          lubridate_1.7.4     assertthat_0.2.1    digest_0.6.18       aws.signature_0.4.4 R6_2.4.0           
- [7] cellranger_1.1.0    plyr_1.8.4          backports_1.1.4     evaluate_0.13       httr_1.4.0          pillar_1.4.6       
-[13] rlang_0.4.7         lazyeval_0.2.2      curl_3.3            rstudioapi_0.10     car_3.0-2           webshot_0.5.1      
-[19] foreign_0.8-71      munsell_0.5.0       broom_0.7.0         compiler_3.5.3      modelr_0.1.4        xfun_0.6           
-[25] pkgconfig_2.0.2     base64enc_0.1-3     htmltools_0.3.6     tidyselect_1.1.0    rio_0.5.16          viridisLite_0.3.0  
-[31] crayon_1.3.4        withr_2.1.2         jsonlite_1.6        gtable_0.3.0        lifecycle_0.2.0     magrittr_1.5       
-[37] scales_1.0.0        zip_2.0.1           carData_3.0-2       cli_1.1.0           stringi_1.4.3       ggsignif_0.6.0     
-[43] xml2_1.2.0          ellipsis_0.3.1      generics_0.0.2      vctrs_0.3.4         openxlsx_4.1.0      tools_3.5.3        
-[49] glue_1.4.2          hms_0.4.2           abind_1.4-5         colorspace_1.4-1    rstatix_0.6.0       rvest_0.3.3        
-[55] knitr_1.22          haven_2.1.0 
