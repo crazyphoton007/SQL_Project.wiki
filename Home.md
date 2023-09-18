@@ -1,1 +1,1 @@
-Rscript -e "pkgs <- installed.packages(lib.loc = .libPaths()[1]); remove.packages(pkgs[, 'Package'])"
+Rscript -e 'print(installed.packages(lib.loc = .libPaths()[1])[, "Package"])'
