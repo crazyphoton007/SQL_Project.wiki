@@ -1,57 +1,61 @@
-#!/bin/bash
+0 upgraded, 0 newly installed, 0 to remove and 250 not upgraded.
+ubuntu@run-6507cd8a2ad27b023ec0bb54-89v2s:/mnt$ chmod +x install_packages.sh
+ubuntu@run-6507cd8a2ad27b023ec0bb54-89v2s:/mnt$ ./install_packages.sh
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Warning message:
+package ‘remotes’ is not available for this version of R
 
-Rscript -e "install.packages('remotes'); library(remotes)"
-
-Rscript -e "remotes::install_version('ggpubr', '0.4.0')"
-Rscript -e "remotes::install_version('kableExtra', '1.2.1')"
-Rscript -e "remotes::install_version('gridExtra', '2.3')"
-Rscript -e "remotes::install_version('xtable', '1.8-4')"
-Rscript -e "remotes::install_version('bit64', '0.9-7')"
-Rscript -e "remotes::install_version('bit', '1.1-14')"
-Rscript -e "remotes::install_version('data.table', '1.12.8')"
-Rscript -e "remotes::install_version('readxl', '1.3.1')"
-Rscript -e "remotes::install_version('tinytex', '0.26')"
-Rscript -e "remotes::install_version('forcats', '0.4.0')"
-Rscript -e "remotes::install_version('stringr', '1.4.0')"
-Rscript -e "remotes::install_version('dplyr', '1.0.2')"
-Rscript -e "remotes::install_version('purrr', '0.3.2')"
-Rscript -e "remotes::install_version('readr', '1.3.1')"
-Rscript -e "remotes::install_version('tidyr', '1.1.2')"
-Rscript -e "remotes::install_version('tibble', '3.0.3')"
-Rscript -e "remotes::install_version('ggplot2', '3.1.1')"
-Rscript -e "remotes::install_version('tidyverse', '1.2.1')"
-Rscript -e "remotes::install_version('aws.s3', '0.3.21')"
-Rscript -e "remotes::install_version('rmarkdown', '1.12')"
-Rscript -e "remotes::install_version('lubridate', '1.7.4')"
-Rscript -e "remotes::install_version('assertthat', '0.2.1')"
-Rscript -e "remotes::install_version('aws.signature', '0.4.4')"
-Rscript -e "remotes::install_version('cellranger', '1.1.0')"
-Rscript -e "remotes::install_version('plyr', '1.8.4')"
-Rscript -e "remotes::install_version('backports', '1.1.4')"
-Rscript -e "remotes::install_version('evaluate', '0.13')"
-Rscript -e "remotes::install_version('httr', '1.4.0')"
-Rscript -e "remotes::install_version('pillar', '1.4.6')"
-Rscript -e "remotes::install_version('rlang', '0.4.7')"
-Rscript -e "remotes::install_version('curl', '3.3')"
-Rscript -e "remotes::install_version('car', '3.0-2')"
-Rscript -e "remotes::install_version('foreign', '0.8-71')"
-Rscript -e "remotes::install_version('broom', '0.7.0')"
-Rscript -e "remotes::install_version('xfun', '0.6')"
-Rscript -e "remotes::install_version('rio', '0.5.16')"
-Rscript -e "remotes::install_version('crayon', '1.3.4')"
-Rscript -e "remotes::install_version('jsonlite', '1.6')"
-Rscript -e "remotes::install_version('lifecycle', '0.2.0')"
-Rscript -e "remotes::install_version('magrittr', '1.5')"
-Rscript -e "remotes::install_version('zip', '2.0.1')"
-Rscript -e "remotes::install_version('carData', '3.0-2')"
-Rscript -e "remotes::install_version('cli', '1.1.0')"
-Rscript -e "remotes::install_version('stringi', '1.4.3')"
-Rscript -e "remotes::install_version('xml2', '1.2.0')"
-Rscript -e "remotes::install_version('vctrs', '0.3.4')"
-Rscript -e "remotes::install_version('openxlsx', '4.1.0')"
-Rscript -e "remotes::install_version('hms', '0.4.2')"
-Rscript -e "remotes::install_version('rstatix', '0.6.0')"
-Rscript -e "remotes::install_version('rvest', '0.3.3')"
-Rscript -e "remotes::install_version('knitr', '1.22')"
-Rscript -e "remotes::install_version('haven', '2.1.0')"
-
+A version of this package for your version of R might be available elsewhere,
+see the ideas at
+https://cran.r-project.org/doc/manuals/r-patched/R-admin.html#Installing-packages 
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Error in download_version_url(package, version, repos, type) : 
+  couldn't find package 'ggpubr'
+Calls: <Anonymous> -> download_version_url
+Execution halted
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Error in download_version_url(package, version, repos, type) : 
+  couldn't find package 'kableExtra'
+Calls: <Anonymous> -> download_version_url
+Execution halted
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Error in download_version_url(package, version, repos, type) : 
+  couldn't find package 'gridExtra'
+Calls: <Anonymous> -> download_version_url
+Execution halted
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Error in download_version_url(package, version, repos, type) : 
+  couldn't find package 'xtable'
+Calls: <Anonymous> -> download_version_url
+Execution halted
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Error in download_version_url(package, version, repos, type) : 
+  couldn't find package 'bit64'
+Calls: <Anonymous> -> download_version_url
+Execution halted
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Error in download_version_url(package, version, repos, type) : 
+  couldn't find package 'bit'
+Calls: <Anonymous> -> download_version_url
+Execution halted
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Error in download_version_url(package, version, repos, type) : 
+  couldn't find package 'data.table'
+Calls: <Anonymous> -> download_version_url
+Execution halted
+Warning: unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Error in download_version_url(package, version, repos, type) : 
+  couldn't find package 'readxl'
+Calls: <Anonymous> -> download_version_url
+Execution halted
