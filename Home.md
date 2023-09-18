@@ -1,44 +1,17 @@
-#!/bin/bash
+processing file: commercial-report_rm2_2_with_comment.Rmd
+  |          |   1% [setup]                                                               trying URL 'https://yihui.org/tinytex/TinyTeX-1.tar.gz'
+Content type 'application/octet-stream' length 92215165 bytes (87.9 MB)
+==================================================
+downloaded 87.9 MB
 
-# Install the remotes package
-Rscript -e "install.packages('remotes', repos='https://cloud.r-project.org/')"
-
-# Install specific versions of packages
-Rscript -e "remotes::install_version('ggpubr', '0.4.0', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('kableExtra', '1.2.1', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('gridExtra', '2.3', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('xtable', '1.8-4', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('bit64', '0.9-7', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('bit', '1.1-14', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('data.table', '1.12.8', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('readxl', '1.3.1', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('tinytex', '0.26', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('forcats', '0.4.0', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('stringr', '1.4.0', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('dplyr', '1.0.2', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('purrr', '0.3.2', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('readr', '1.3.1', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('tidyr', '1.1.2', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('tibble', '3.0.3', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('ggplot2', '3.1.1', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('tidyverse', '1.2.1', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('aws.s3', '0.3.21', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('rmarkdown', '1.12', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('lubridate', '1.7.4', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('Rcpp', '1.0.1', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('cellranger', '1.1.0', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('plyr', '1.8.4', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('httr', '1.4.0', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('R6', '2.4.0', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('backports', '1.1.4', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('evaluate', '0.13', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('digest', '0.6.18', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('aws.signature', '0.4.4', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('assertthat', '0.2.1', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('glue', '1.3.1', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('yaml', '2.2.0', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('base64enc', '0.1-3', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('rprojroot', '1.3-2', repos='https://cloud.r-project.org/')"
-Rscript -e "remotes::install_version('highr', '0.8', repos='https://cloud.r-project.org/')"
-# ... continue for other packages
-
+tlmgr: setting option sys_bin to /home/ubuntu/.local/bin.
+tlmgr: updating /home/ubuntu/.TinyTeX/tlpkg/texlive.tlpdb
+  |..        |  16%                                                                        [data]                                                                                                                                       
+Quitting from lines 833-913 [data] (commercial-report_rm2_2_with_comment.Rmd)
+                                                                                                                                                                 
+Error in `[.data.table`:
+! REAL() can only be applied to a 'numeric', not a 'character'
+Backtrace:
+ 1. global generate_summary_tables_moisture(df.d.p, by = "Prod_RM_Group")
+ 3. data.table:::`[.data.table`(...)
+Execution halted
