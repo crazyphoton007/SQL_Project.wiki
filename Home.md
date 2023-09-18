@@ -1,1 +1,1 @@
-o
+My name is Vikas, and I recently joined Bayer's Breeding team as a contractor three months ago. I came across your post about the Data Scientist position within your team and am deeply interested in exploring this opportunity further. I hold a Master's degree in Data Science and possess substantial experience in the field. Please find my resume attached for your consideration. I'd appreciate the opportunity to discuss the role in more detail.
