@@ -1,13 +1,17 @@
-RUN echo "ubuntu    ALL=NOPASSWD: ALL" >> /etc/sudoers
+# Grant the ubuntu user sudo privileges without password.
+RUN echo "ubuntu    ALL=NOPASSWD: ALL" >> /etc/sudoers
 
-
-
+# Update the system repositories.
 RUN sudo apt-get update
 
-
-
+# Install build tools.
 RUN sudo apt-get install build-essential -y
-RUN R --no-save -e "install.packages(c('ggpubr'))"
-RUN R --no-save -e "install.packages(c('kableExtra'))"
-RUN R --no-save -e "install.packages('tinytex')"
+
+# Install R packages from CRAN.
+RUN R --no-save -e "install.packages(c('ggpubr', 'kableExtra', 'tinytex'))"
+
+# Install the TinyTeX distribution.
+RUN R --no-save -e "tinytex::install_tinytex()"
+
+# Install R package from GitHub.
 RUN R --no-save -e "remotes::install_github('cvarrichio/rowr')"
