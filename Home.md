@@ -1,6 +1,13 @@
-Quitting from lines 44-75 (commercial-report_rm2_2_with_comment.Rmd) 
+RUN echo "ubuntu    ALL=NOPASSWD: ALL" >> /etc/sudoers
 
-Error in tinytex::install_tinytex() : 
-  If you want to force installing TinyTeX anyway, use tinytex::install_tinytex(force = TRUE).
-Calls: <Anonymous> ... eval_with_user_handlers -> eval -> eval -> <Anonymous>
-Execution halted
+
+
+RUN sudo apt-get update
+
+
+
+RUN sudo apt-get install build-essential -y
+RUN R --no-save -e "install.packages(c('ggpubr'))"
+RUN R --no-save -e "install.packages(c('kableExtra'))"
+RUN R --no-save -e "install.packages('tinytex')"
+RUN R --no-save -e "remotes::install_github('cvarrichio/rowr')"
