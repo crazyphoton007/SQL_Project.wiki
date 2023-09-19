@@ -1,30 +1,28 @@
-#!/bin/bash
-
-# Define an array of packages and their versions (from R 3.5.3)
-declare -A packages
-packages[ggpubr]=0.4.0
-packages[kableExtra]=1.2.1
-packages[bit64]=0.9-7
-packages[data.table]=1.12.8
-packages[readxl]=1.3.1
-packages[tinytex]=0.26
-packages[forcats]=0.4.0
-packages[stringr]=1.4.0
-packages[dplyr]=1.0.2
-packages[purrr]=0.3.2
-packages[readr]=1.3.1
-packages[tidyr]=1.1.2
-packages[tibble]=3.0.3
-packages[ggplot2]=3.1.1
-packages[tidyverse]=1.2.1
-packages[aws.s3]=0.3.21
-packages[rmarkdown]=1.12
-
-# Install devtools first
-R -e "install.packages('devtools', repos = 'https://cloud.r-project.org/')"
-
-# Loop over the array and install each package with its specified version
-for pkg in "${!packages[@]}"; do
-    version=${packages[$pkg]}
-    R -e "devtools::install_version('$pkg', version = '$version', repos = 'https://cloud.r-project.org/')"
-done
+> library(rmarkdown)
+> library(ggpubr)
+> 
+> library(aws.s3)
+> library(tidyverse)
+> Sys.setenv(TZ = "America/Chicago")
+> date_to_week_mapping <- s3read_using(
++   read.csv,
++   bucket = "bay-breeding-np-nadit-635590664227",
++   object = "projects/nabd/commercial_report/corn/inputfiles/commercial_2023/corn_date_to_week_mapping.csv",
++   stringsAsFactors = F
++ )
+> this_week <- date_to_week_mapping %>%
++   filter(
++     date == format(Sys.time(), "%Y-%m-%d")
++   )
+> # this_week <- this_week[1, 2]
+> 
+> # overwrite this week for testing : WARNING - make sure to comment this out
+> this_week <- "week99"
+> 
+> st=format(Sys.time(), "%b_%d_%Y")
+> outfile = paste0("NA_2023_Corn_Commercial_Product_Performance_Report_RM2_2_",st, "_", this_week, ".pdf")
+> rmarkdown::render("commercial-report_rm2_2_with_comment.Rmd", output_format = "pdf_document",
++                   output_file = paste0("outputfiles_2023/commercial_2023/", outfile),
++                   envir = new.env())
+Error in system.file(..., package = package, mustWork = mustWork) : 
+  no file found
