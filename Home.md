@@ -1,28 +1,27 @@
-> library(rmarkdown)
-> library(ggpubr)
-> 
-> library(aws.s3)
-> library(tidyverse)
-> Sys.setenv(TZ = "America/Chicago")
-> date_to_week_mapping <- s3read_using(
-+   read.csv,
-+   bucket = "bay-breeding-np-nadit-635590664227",
-+   object = "projects/nabd/commercial_report/corn/inputfiles/commercial_2023/corn_date_to_week_mapping.csv",
-+   stringsAsFactors = F
-+ )
-> this_week <- date_to_week_mapping %>%
-+   filter(
-+     date == format(Sys.time(), "%Y-%m-%d")
-+   )
-> # this_week <- this_week[1, 2]
-> 
-> # overwrite this week for testing : WARNING - make sure to comment this out
-> this_week <- "week99"
-> 
-> st=format(Sys.time(), "%b_%d_%Y")
-> outfile = paste0("NA_2023_Corn_Commercial_Product_Performance_Report_RM2_2_",st, "_", this_week, ".pdf")
-> rmarkdown::render("commercial-report_rm2_2_with_comment.Rmd", output_format = "pdf_document",
-+                   output_file = paste0("outputfiles_2023/commercial_2023/", outfile),
-+                   envir = new.env())
-Error in system.file(..., package = package, mustWork = mustWork) : 
-  no file found
+processing file: commercial-report_rm2_2_with_comment.Rmd
+  |          |   1% [setup]                                                               trying URL 'https://yihui.org/tinytex/TinyTeX-1.tar.gz'
+Content type 'application/octet-stream' length 92215165 bytes (87.9 MB)
+==================================================
+downloaded 87.9 MB
+
+tlmgr: setting option sys_bin to /home/ubuntu/.local/bin.
+tlmgr: updating /home/ubuntu/.TinyTeX/tlpkg/texlive.tlpdb
+tlmgr: package repository https://mirror.las.iastate.edu/tex-archive/systems/texlive/tlnet (verified)
+[1/1, ??:??/??:??] install: colortbl [4k]
+running mktexlsr ...
+done running mktexlsr.
+tlmgr: package log updated: /home/ubuntu/.TinyTeX/texmf-var/web2c/tlmgr.log
+tlmgr: command log updated: /home/ubuntu/.TinyTeX/texmf-var/web2c/tlmgr-commands.log
+                                                                                                                                                                 
+
+Quitting from lines 48-80 [setup] (commercial-report_rm2_2_with_comment.Rmd)
+Error:
+! package or namespace load failed for 'tidyverse' in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
+ namespace 'dplyr' 1.0.2 is already loaded, but >= 1.0.10 is required
+Backtrace:
+ 1. base::library(tidyverse)
+ 2. base::tryCatch(...)
+ 3. base (local) tryCatchList(expr, classes, parentenv, handlers)
+ 4. base (local) tryCatchOne(expr, names, parentenv, handlers[[1L]])
+ 5. value[[3L]](cond)
+Execution halted
