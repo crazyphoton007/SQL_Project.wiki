@@ -1,345 +1,977 @@
-#!/bin/bash
+---
+title:  __NA Corn Commercial Product Performance Review__
+subtitle: <h1>North America Corn</h1>
+date: "`r format(Sys.time(), '%B, %d %Y')`"
+header-includes: 
+- \usepackage{makecell}   
+- \usepackage{trimspaces}  
+- \usepackage{environ} 
+- \usepackage{threeparttablex}
+- \usepackage{threeparttable}
+- \usepackage{varwidth}
+- \usepackage{tabu}
+- \usepackage{pdflscape}
+- \usepackage{colortbl}
+- \usepackage{wrapfig}
+- \usepackage{multirow}
+- \usepackage{float}
+- \usepackage{xcolor}
+- \usepackage{titling}
+- \usepackage{array}
+- \pretitle{\begin{center}\Large\includegraphics[width=4cm]{bayer_logo.png}\\[\bigskipamount]}
+- \posttitle{\end{center}}
+- \usepackage{fancyhdr}
+- \pagestyle{fancy}
+- \fancyhf{}
+- \rhead{\includegraphics[width = .05\textwidth]{bayer_logo.png}}
+- \fancyhead[CO,CE]{\textcolor{red}{Bayer Crop Science Confidential}}
 
-# Define an array of R package names and versions
-declare -a packages=(
-  "lazyeval==0.2.2"
-  "lda==1.4.2"
-  "LDPD==1.1.2"
-  "leaflet==2.0.2"
-  "leaps==3.0"
-  "LearnBayes==2.15.1"
-  "libcoin==1.0-4"
-  "lifecycle==0.2.0"
-  "lme4==1.1-21"
-  "lmtest==0.9-36"
-  "locfit==1.5-9.1"
-  "logspline==2.1.12"
-  "lokern==1.1-8"
-  "loo==2.1.0"
-  "lpSolve==5.6.13"
-  "lubridate==1.7.4"
-  "magrittr==1.5"
-  "mailR==0.4.1"
-  "manipulateWidget==0.10.0"
-  "mapproj==1.2.6"
-  "maps==3.3.0"
-  "maptools==0.9-5"
-  "markdown==0.9"
-  "MARSS==3.10.10"
-  "MASS==7.3-51.3"
-  "Matrix==1.2-17"
-  "MatrixModels==0.4-1"
-  "matrixStats==0.54.0"
-  "mclust==5.4.3"
-  "mda==0.4-10"
-  "memoise==1.1.0"
-  "mgcv==1.8-28"
-  "mice==3.4.0"
-  "microbenchmark==1.4-6"
-  "mime==0.6"
-  "miniUI==0.1.1.1"
-  "minqa==1.2.4"
-  "misc3d==0.8-4"
-  "mitml==0.3-7"
-  "mix==1.0-10"
-  "mixtools==1.1.0"
-  "mlbench==2.1-1"
-  "mlr==2.17.0"
-  "mnormt==1.5-5"
-  "ModelMetrics==1.2.2"
-  "modelr==0.1.4"
-  "modeltools==0.2-22"
-  "mongolite==2.0.1"
-  "msm==1.6.7"
-  "multcomp==1.4-10"
-  "munsell==0.5.0"
-  "mvtnorm==1.0-10"
-  "ncbit==2013.03.29"
-  "nleqslv==3.3.2"
-  "nlme==3.1-139"
-  "nloptr==1.2.1"
-  "NLP==0.2-0"
-  "nnet==7.3-12"
-  "nnls==1.4"
-  "nor1mix==1.2-3"
-  "numDeriv==2016.8-1"
-  "nws==1.7.0.1"
-  "OAIHarvester==0.3-0"
-  "openssl==1.3"
-  "openxlsx==4.1.0"
-  "ordinal==2019.3-9"
-  "pan==1.6"
-  "pander==0.6.3"
-  "parallelMap==1.4"
-  "ParamHelpers==1.13"
-  "party==1.3-3"
-  "pbdZMQ==0.3-3"
-  "pbkrtest==0.4-7"
-  "PerformanceAnalytics==1.5.2"
-  "permute==0.9-5"
-  "phangorn==2.5.3"
-  "pheatmap==1.0.12"
-  "phylobase==0.8.6"
-  "picante==1.8"
-  "pillar==1.4.6"
-  "ping.authenticator==0.7"
-  "pingi==1.3.3"
-  "pipeR==0.6.1.3"
-  "pixmap==0.4-11"
-  "pkgbuild==1.0.3"
-  "pkgconfig==2.0.2"
-  "pkgload==1.0.2"
-  "pkgmaker==0.27"
-  "plogr==0.2.0"
-  "plotly==4.9.0"
-  "plotmo==3.5.4"
-  "plotrix==3.7-5"
-  "pls==2.7-1"
-  "plumber==0.4.6"
-  "plyr==1.8.4"
-  "png==0.1-7"
-  "polspline==1.1.14"
-  "polynom==1.4-0"
-  "PortfolioAnalytics==1.1.0"
-  "ppcor==1.1"
-  "prabclus==2.2-7"
-  "praise==1.0.0"
-  "prettyunits==1.0.2"
-  "pROC==1.14.0"
-  "processx==3.3.0"
-  "prodlim==2018.04.18"
-  "profileModel==0.6.0"
-  "progress==1.2.0"
-  "promises==1.0.1"
-  "proto==1.0.0"
-  "proxy==0.4-23"
-  "ps==1.3.0"
-  "psych==1.8.12"
-  "purrr==0.3.2"
-  "purrrlyr==0.0.5"
-  "qap==0.1-1"
-  "quadprog==1.5-5"
-  "Quandl==2.9.1"
-  "quantmod==0.4-14"
-  "quantreg==5.38"
-  "questionr==0.7.0"
-  "qvcalc==0.9-1"
-  "R.cache==0.13.0"
-  "R.devices==2.16.0"
-  "R.filesets==2.13.0"
-  "R.huge==0.9.0"
-  "R.methodsS3==1.7.1"
-  "R.oo==1.22.0"
-  "R.rsp==0.43.1"
-  "R.utils==2.8.0"
-  "r2d3==0.2.3"
-  "R2jags==0.5-7"
-  "R2WinBUGS==2.1-21"
-  "R6==2.4.0"
-  "randomForest==4.6-14"
-  "RANN==2.6.1"
-  "rapidjsonr==1.1"
-  "rappdirs==0.3.1"
-  "raster==2.8-19"
-  "rbenchmark==1.0.0"
-  "rcmdcheck==1.3.2"
-  "RColorBrewer==1.1-2"
-  "Rcpp==1.0.1"
-  "RcppArmadillo==0.9.300.2.0"
-  "RcppEigen==0.3.3.5.0"
-  "RcppGSL==0.3.6"
-  "RcppRoll==0.3.0"
-  "RcppTOML==0.1.6"
-  "RCurl==1.95-4.12"
-  "readr==1.3.1"
-  "readxl==1.3.1"
-  "recipes==0.1.5"
-  "registry==0.5-1"
-  "relations==0.6-8"
-  "rematch==1.0.1"
-  "remotes==2.0.4"
-  "repr==0.19.2"
-  "reprex==0.2.1"
-  "reshape==0.8.8"
-  "reshape2==1.4.3"
-  "reticulate==1.12"
-  "RGCCA==2.1.2"
-  "rgdal==1.4-3"
-  "rgl==0.100.19"
-  "RgoogleMaps==1.4.3"
-  "RGraphics==2.0-14"
-  "ridge==2.4"
-  "rio==0.5.16"
-  "rjags==4-8"
-  "rJava==0.9-11"
-  "rjson==0.2.20"
-  "RJSONIO==1.3-1.1"
-  "rlang==0.4.7"
-  "rlecuyer==0.3-4"
-  "rmarkdown==1.12"
-  "Rmpfr==0.7-2"
-  "rms==5.1-3.1"
-  "RMySQL==0.10.17"
-  "rncl==0.8.3"
-  "RNeXML==2.3.0"
-  "rngtools==1.3.1"
-  "robustbase==0.93-4"
-  "ROCR==1.0-7"
-  "RODBC==1.3-15"
-  "Rook==1.1-1"
-  "ROracle==1.3-1"
-  "rowr==1.1.3"
-  "roxygen2==6.1.1"
-  "rpart==4.1-15"
-  "RPMM==1.25"
-  "RPostgres==1.1.1"
-  "RPostgreSQL==0.6-2"
-  "rprojroot==1.3-2"
-  "rredis==1.7.0"
-  "Rserve==1.7-3.1"
-  "RSQLite==2.1.1"
-  "rstan==2.18.2"
-  "rstatix==0.6.0"
-  "rstudioapi==0.10"
-  "Rttf2pt1==1.3.7"
-  "RUnit==0.4.32"
-  "rvaultclient==1.2"
-  "rversions==1.1.0"
-  "rvest==0.3.3"
-  "rzmq==0.9.6"
-  "sandwich==2.5-1"
-  "scales==1.0.0"
-  "scatterplot3d==0.3-41"
-  "segmented==0.5-3.0"
-  "selectr==0.4-1"
-  "seriation==1.2-3"
-  "sessioninfo==1.1.1"
-  "sets==1.0-18"
-  "sfsmisc==1.1-3"
-  "shiny==1.3.2"
-  "shinydashboard==0.7.1"
-  "shinyjs==1.0"
-  "sitools==1.4"
-  "sjlabelled==1.0.17"
-  "sjmisc==2.7.9"
-  "sjPlot==2.6.2"
-  "sjstats==0.17.4"
-  "slackr==1.4.2"
-  "slam==0.1-45"
-  "sm==2.2-5"
-  "snow==0.4-3"
-  "SnowballC==0.6.0"
-  "snowfall==1.84-6.1"
-  "sourcetools==0.1.7"
-  "sp==1.3-1"
-  "spam==2.2-2"
-  "sparklyr==1.0.0"
-  "SparseM==1.77"
-  "spatial==7.3-11"
-  "spData==0.3.0"
-  "spls==2.2-2"
-  "SQUAREM==2017.10-1"
-  "stabledist==0.7-1"
-  "StanHeaders==2.18.1"
-  "stargazer==5.2.2"
-  "statmod==1.4.30"
-  "stringi==1.4.3"
-  "stringr==1.4.0"
-  "strucchange==1.5-1"
-  "subplex==1.5-4"
-  "survey==3.35-1"
-  "survival==2.44-1.1"
-  "sys==3.2"
-  "tables==0.8.7"
-  "TeachingDemos==2.10"
-  "tensorflow==1.13.1"
-  "testthat==2.1.1"
-  "tfruns==1.4"
-  "TH.data==1.0-10"
-  "tibble==3.0.3"
-  "tidyr==1.1.2"
-  "tidyselect==1.1.0"
-  "tidyverse==1.2.1"
-  "tiff==0.1-5"
-  "timeDate==3043.102"
-  "timeSeries==3042.102"
-  "tinytex==0.26"
-  "tm==0.7-6"
-  "TMB==1.7.15"
-  "topicmodels==0.2-8"
-  "trimcluster==0.1-2"
-  "tripack==1.3-8"
-  "tseries==0.10-46"
-  "TSP==1.1-6"
-  "TTR==0.23-4"
-  "tweedie==2.3.2"
-  "ucminf==1.1-4"
-  "units==0.6-2"
-  "urca==1.3-0"
-  "usethis==1.5.0"
-  "utf8==1.1.4"
-  "uuid==0.1-2"
-  "vcd==1.4-4"
-  "vctrs==0.3.4"
-  "vegan==2.5-4"
-  "VGAM==1.1-1"
-  "VGAMdata==1.0-3"
-  "viridis==0.5.1"
-  "viridisLite==0.3.0"
-  "WDI==2.6.0"
-  "webshot==0.5.1"
-  "whisker==0.3-2"
-  "withr==2.1.2"
-  "xfun==0.6"
-  "xgboost==0.82.1"
-  "XLConnect==0.2-15"
-  "XLConnectJars==0.2-15"
-  "xlsx==0.6.1"
-  "xlsxjars==0.6.1"
-  "XML==3.98-1.19"
-  "xml2==1.2.0"
-  "xopen==1.0.0"
-  "xtable==1.8-4"
-  "xts==0.11-2"
-  "yaml==2.2.0"
-  "zeallot==0.1.0"
-  "zip==2.0.1"
-  "zoo==1.8-5"
-  "Rmpi==0.6-9"
-  "base==3.5.3"
-  "boot==1.3-20"
-  "class==7.3-15"
-  "cluster==2.0.8"
-  "codetools==0.2-16"
-  "compiler==3.5.3"
-  "datasets==3.5.3"
-  "foreign==0.8-70"
-  "graphics==3.5.3"
-  "grDevices==3.5.3"
-  "grid==3.5.3"
-  "KernSmooth==2.23-15"
-  "lattice==0.20-38"
-  "MASS==7.3-51.1"
-  "Matrix==1.2-17"
-  "methods==3.5.3"
-  "mgcv==1.8-28"
-  "nlme==3.1-139"
-  "nnet==7.3-12"
-  "parallel==3.5.3"
-  "rpart==4.1-13"
-  "spatial==7.3-11"
-  "splines==3.5.3"
-  "stats==3.5.3"
-  "stats4==3.5.3"
-  "survival==2.43-3"
-  "tcltk==3.5.3"
-  "tools==3.5.3"
-  "utils==3.5.3"
+- "\\setlength{\\headheight}{30pt}"
+- "\\addtolength{\\topmargin}{-18pt}"
+
+output: pdf_document
+always_allow_html: yes
+mainfont: Arial
+fontsize: 12pt 
+toc: false
+indent: true 
+geometry: margin=0.7in
+
+---
+\definecolor{table1}{HTML}{D9DFE1}
+\definecolor{table2}{HTML}{C5DDEC}
+\definecolor{table3}{HTML}{81CFEB}
+\definecolor{table4}{HTML}{3E6AE1}
+\definecolor{table5}{HTML}{3100F5}
+\definecolor{myblue3}{HTML}{DAE5F9}
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+knitr::opts_chunk$set(message = FALSE)
+knitr::opts_chunk$set(warning = FALSE)
+knitr::opts_chunk$set(comment = '')
+#install.packages("fontspec")
+#install.packages("data.table")
+#install.packages("bit64")
+#install.packages("ggplot2")
+#install.packages("xtable")
+#install.packages("kableExtra")
+#install.packages("readxl")
+#install.packages("gridExtra")
+#install.packages("dplyr")
+#devtools::install_url("https://github.com/wilkelab/cowplot/archive/0.6.3.zip")
+#install.packages("ggpubr")
+#install.packages("aws.s3")
+library(tinytex)
+# tinytex::install_tinytex(force = TRUE)
+# tinytex::tlmgr_update()
+library(readxl)
+library(tidyverse)
+library(data.table) 
+
+library(bit64)
+library(ggplot2)
+library(xtable)
+library(gridExtra)
+library(kableExtra)
+library(ggpubr)
+library(grid)
+library(aws.s3)
+options(scipen=999) 
+```
+\tableofcontents
+ 
+\pagebreak
+ 
+\small 
+ 
+```{r comment = NA}
+# note: 2022 comments will be added in the 2020 file
+dftable <- s3read_using( FUN = read.csv,
+                         bucket = "bay-breeding-np-nadit-635590664227",
+                         object = "projects/nabd/commercial_report/comments_2020/corn_cm_report_comments.csv",
+                         stringsAsFactors = FALSE
+)
+ 
+dftable<-dftable[!apply(is.na(dftable[,2:14]) | dftable[,2:14] == "", 1, all),]
+dftable <- dftable %>% filter(dftable$date == max(dftable$date))
+dftable <- dftable %>% filter(dftable$timestamp == max(dftable$timestamp))
+# write.csv(dftable,"corn_comments.csv",row.names = FALSE)
+```
+ 
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 2], "\n")[[1]], 90)),sep = "\n")
+```
+ 
+\section{Performance Comments:} 
+\small 
+ 
+#### 120+ -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 3], "\n")[[1]], 90)),sep = "\n")
+```
+#### 115 -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 4], "\n")[[1]], 90)),sep = "\n")
+```
+#### 110 -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 5], "\n")[[1]], 90)),sep = "\n")
+```
+#### 105 -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 6], "\n")[[1]], 90)),sep = "\n")
+```
+#### 100 -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 7], "\n")[[1]], 90)),sep = "\n")
+```
+#### 95 -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 8], "\n")[[1]], 90)),sep = "\n")
+```
+#### 90 -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 9], "\n")[[1]], 90)),sep = "\n")
+```
+#### 85 -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 10], "\n")[[1]], 90)),sep = "\n")
+```
+#### 80 -
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 11], "\n")[[1]], 90)),sep = "\n")
+```
+ 
+#### Genetic Advantage:
+ 
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 12], "\n")[[1]], 90)),sep = "\n")
+```
+  
+#### Key Corn Competitor Comments:
+ 
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 13], "\n")[[1]], 90)),sep = "\n")
+```
+  
+#### Products/Technology:
+ 
+#### Disease Class
+ 
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 14], "\n")[[1]], 90)),sep = "\n")
+```
+ 
+#### Trecepta
+ 
+```{r comment = NA}
+text <- cat((strwrap(str_split(dftable[1, 15], "\n")[[1]], 90)),sep = "\n")
+```
+ 
+ 
+\pagebreak
+ 
+\center
+ 
+\section{Commercial Brand Performance vs Pioneer}
+ 
+\vspace{0.5em}
+ 
+\large __North America Corn - `r format(Sys.time(), '%B, %d %Y')`__
+ 
+\small 
+ 
+\begin{flushleft} Below is the most recent Bayer Brand Advantage data for North America Corn based on commercial trials. \end{flushleft}
+\begin{flushleft}The report provides a volume weighted measure of how Bayer branded commercial products perform relative to Pioneer
+commercial products in all types of commercial trials looking at like vs like, as well as all vs all trait packages (Above Ground, Above
+and Below Ground).\end{flushleft}
+\begin{flushleft} Analysis Methods:\end{flushleft}
+ 
+  * Data comparisions generated for each test/location
+  * All brand vs Pioneer comparisions at each location included, but limited to within +2/-2 days maturity based on the brand product RM
+  * Yield advantages are weighted based on the occurance frequency of each comparison (comparisons with more locations add more to the overall advantage)
+  * Data was utilized from all locations within the designated region or grouping
+  * All commercial trial types with harvest data are included
+  * Bars on graphs and rows in tables are only included if more than 10 locations of data is available
+  * Yield difference greater or smaller than 100 bu/acre is removed 
+ 
+\vspace{2em}
+ 
+```{r fig.height=5,fig.width=5,fig.align="center"}
+bar_color_legend=function(){
+  legend.loc=data.frame('Location_Range'=c('11-25','26-50','51-100','101 and up'), `Color`=c("","","",""))
+  
+  colnames.style = colnames_style( linewidth = 4,size = 14, fill = NA, linecolor = "grey80" )
+  tbody.style = tbody_style(size = 18, fill = NA, linewidth = 3, linecolor = 'grey80')
+  fillcolor=c("#C5DDEC","#81CFEB","#3E6AE1","#3100F5")
+  
+  p.legend=ggtexttable(
+    legend.loc, 
+    rows = NULL, 
+    theme=ttheme(
+      colnames.style = colnames.style,
+      tbody.style = tbody.style,
+      padding = unit(c(1,1.4), "line")
+    ))
+  for( i in 2:5){
+    p.legend = table_cell_bg(p.legend, column =2, row = i, fill = fillcolor[i-1], color="grey80")
+  }
+  top=tableGrob("Bar Color Legend", 
+                theme = ttheme_minimal(
+                  base_size = 16,
+                  padding = unit(c(1,1,1,1), "lines"),
+                  plot.margin= unit(c(1, 1, -1, 1), "lines"),
+                  core = list(fg_params=list(font=2))
+                ))
+grid.arrange(top=top,p.legend,nrow=2)
+}
+bar_color_legend()
+```
+ 
+```{r create summary tables from raw data}
+# create summary tables which can be consumed by plot and table function
+generate_summary_tables <- function(.df, by) {
+  
+  
+  .df[,c('yld_adv_sls','win_rate_sls','data_points','comparisons_won','num_of_locations','check_yield') := 
+         list(mean(Yield_Diff, na.rm = TRUE), 
+              sum(Win_Lose)/length(Win_Lose)*100,
+              length(Yield_Diff),sum(Win_Lose),length(unique(BR_FIELD_NAME)),mean(YIELD_H)),
+          by = by]
+  .df <- .df[!is.na(.df[[by]]), ]
+  sel_cols <- c(by, c('yld_adv_sls','win_rate_sls','data_points','comparisons_won','num_of_locations','check_yield'))
+  .df.rm <- unique(.df[, ..sel_cols])
+  .df.rm[[by]] <- as.factor(.df.rm[[by]])
+  .df.rm$yld_adv_sls <- round(.df.rm$yld_adv_sls,1) 
+  .df.rm$win_rate_sls <- round(.df.rm$win_rate_sls,1)
+  .df.rm$check_yield <- round(.df.rm$check_yield,1)
+  .df.rm <- .df.rm[num_of_locations > 10] %>% mutate(comp_grp = cut(num_of_locations,breaks=c(11,26,51,100,999999999),include.lowest = T, labels = c(1,2,3,4)))
+} 
+ 
+ 
+ 
+generate_summary_tables_moisture <- function(.df, by) {
+  
+ 
+ 
+  .df[,c('yld_adv_sls','win_rate_sls','data_points','moisture_adv_sls','num_of_locations','check_yield') :=
+         list(mean(Yield_Diff, na.rm = TRUE),
+              sum(Win_Lose)/length(Win_Lose)*100,
+              length(Yield_Diff),mean(MST_Diff, na.rm = TRUE),length(unique(BR_FIELD_NAME)),mean(YIELD_H)),
+          by = by]
+ 
+  .df <- .df[!is.na(.df[[by]]), ]
+  sel_cols <- c(by, c('yld_adv_sls','win_rate_sls','data_points','moisture_adv_sls','num_of_locations','check_yield'))
+  .df.rm <- unique(.df[, ..sel_cols])
+  .df.rm[[by]] <- as.factor(.df.rm[[by]])
+  .df.rm$yld_adv_sls <- round(.df.rm$yld_adv_sls,1)
+  .df.rm$win_rate_sls <- round(.df.rm$win_rate_sls,1)
+  .df.rm$moisture_adv_sls <- round(.df.rm$moisture_adv_sls,1)
+  .df.rm$check_yield <- round(.df.rm$check_yield,1)
+  .df.rm <- .df.rm[num_of_locations > 10] %>% mutate(comp_grp = cut(num_of_locations,breaks=c(11,26,51,100,999999999),include.lowest = T, labels = c(1,2,3,4)))
+}
+ 
+ 
+ 
+ 
+generate_year_summary_tables <- function(dataframe) {
+  dataframe_yr01 <- dataframe[PROJECTED_AGE_H %in% c(0, 1)]
+  dataframe_yr01[,c('yld_delta','win_rate_sls','data_points','comparisons_won','num_of_locations','check_yield') := 
+         list(mean(Yield_Diff, na.rm = TRUE), 
+              sum(Win_Lose)/length(Win_Lose)*100,
+              length(Yield_Diff),sum(Win_Lose),length(unique(BR_FIELD_NAME)),mean(YIELD_H)),
+         by =c('Prod_RM_Group','PROJECTED_AGE_H')]
+  dataframe_yr01 <- unique(dataframe_yr01[, list(Prod_RM_Group,PROJECTED_AGE_H,yld_delta,win_rate_sls, data_points,comparisons_won, num_of_locations, check_yield)])
+  dataframe_yr01$Prod_RM_Group <- as.factor(dataframe_yr01$Prod_RM_Group)
+  dataframe_yr01$yld_delta <- round(dataframe_yr01$yld_delta,1) 
+  dataframe_yr01$win_rate_sls <- round(dataframe_yr01$win_rate_sls,1)
+  dataframe_yr01$check_yield <- round(dataframe_yr01$check_yield,1)
+  dataframe_yr01 <- dataframe_yr01[num_of_locations >10] %>% mutate(comp_grp = cut(num_of_locations,breaks=c(11,26,51,100,999999999),include.lowest = T, labels = c(1,2,3,4)))
+}
+ 
+generate_year_summary_tables_moisture <- function(dataframe) {
+  dataframe_yr01 <- dataframe[PROJECTED_AGE_H %in% c(0, 1)]
+  dataframe_yr01[,c('yld_delta','win_rate_sls','data_points','moisture_adv_sls','num_of_locations','check_yield') := 
+         list(mean(Yield_Diff, na.rm = TRUE), 
+              sum(Win_Lose)/length(Win_Lose)*100,
+              length(Yield_Diff),mean(MST_Diff, na.rm = TRUE),length(unique(BR_FIELD_NAME)),mean(YIELD_H)),
+         by =c('Prod_RM_Group','PROJECTED_AGE_H')]
+  dataframe_yr01 <- unique(dataframe_yr01[, list(Prod_RM_Group,PROJECTED_AGE_H,yld_delta,win_rate_sls, data_points,moisture_adv_sls, num_of_locations, check_yield)])
+  dataframe_yr01$Prod_RM_Group <- as.factor(dataframe_yr01$Prod_RM_Group)
+  dataframe_yr01$yld_delta <- round(dataframe_yr01$yld_delta,1) 
+  dataframe_yr01$win_rate_sls <- round(dataframe_yr01$win_rate_sls,1)
+  dataframe_yr01$moisture_adv_sls <- round(dataframe_yr01$moisture_adv_sls,1)
+  dataframe_yr01$check_yield <- round(dataframe_yr01$check_yield,1)
+  
+  dataframe_yr01 <- dataframe_yr01[num_of_locations >10] %>% mutate(comp_grp = cut(num_of_locations,breaks=c(11,26,51,100,999999999),include.lowest = T, labels = c(1,2,3,4)))
+}
+ 
+ 
+```
+ 
+```{r}
+#parameter controlling report axis range and label shift
+y_axis_min <- -5
+y_axis_max <- 20
+#y_label_shift <- 0.6
+y_label_shift <- 1
+```
+ 
+ 
+```{r plots by sales region and product RM and Age and year 01 and product}
+breeding_rm_ps_plot <- function(dataframe, ymin = y_axis_min, ymax = y_axis_max, shift = y_label_shift) {
+  gnad_ab_plot <- ggplot(dataframe, aes(y=adv, x=Prod_RM_Group, fill=Product_Stage_H))+ 
+      geom_bar(stat="identity",position = position_dodge(preserve = "single"),width = 0.5, color = "gray") + coord_cartesian(ylim = c(ymin, ymax))+ 
+      geom_text(aes(x = Prod_RM_Group, y =  if_else(adv>0,adv+y_label_shift,adv-y_label_shift),label=round(adv,1)),  
+      #if_else(adv>0,adv+((max(adv)-min(adv))/50),((max(adv)-min(adv))/50)),label = round(adv, 1)),
+     # position = position_dodge(width = 0.5), size =2, color = "black",hjust=0.3)+
+    position = position_dodge(width = 0.5), size =4, color = "black",hjust=0.3)+
+      scale_fill_manual(name="", 
+                    labels=c("PR"="Product","ND"="New Deploy"),
+                    values=c("PR" = "#009900","ND"= "#99FF66"))+
+      ylab("YLD Delta")+
+      geom_hline(yintercept=0,size=0.2)+
+      theme_bw()+
+    #  scale_y_continuous(minor_breaks = seq(0,3, 0.25), breaks = seq(0, 3, 0.5))+
+      theme(strip.text= element_text(size = 4, face="bold",color= "blue3",hjust =0),
+            legend.title = element_text(size = 10),
+            legend.text = element_text(size = 10),
+          #  legend.background = element_rect(linetype = "solid",color="black"),
+            legend.key.size = unit(1, 'lines'),
+            legend.position = ("bottom"),
+            axis.title.x=element_blank(), 
+            axis.text.x=element_text(angle = 0 , size = 10,face = "bold"),
+            plot.title = element_text(size=18, face="bold", color= "black" , hjust = 0.5),
+            plot.margin=unit(c(1,1,1,1), "cm"),
+            panel.margin=unit(c(.5,.5,.5,.5), "cm"),
+            plot.background = element_rect(colour = "black",size =0.5),
+            axis.text.y=element_text(size=10, face = "bold"),
+            axis.title.y=element_text(size=10,face = "bold"),
+            panel.grid.major.x = element_blank(),
+            axis.text = element_text(size=23, face = "bold"),
+            panel.grid = element_line(colour ="gray",linetype = 2,size = 0.05))
+}
+# three years plot title
+y.overall = ggtitle("2019-2023 Average Yield Advantage \n by Product RM Group")
+y.previous = ggtitle("2022 Yield Advantage \n by Product RM Group")
+y = ggtitle("2023 Yield Advantage \n by Product RM Group")
+ 
+df_SR_name <- data.frame("REGION_NAME" = c("South & East Coast","Central Plains","Eastern Corn Belt","Illinois","Midwest","MN/WI","Northern Plains","West"), 
+                        "SR_Name" = c("S&E_Coast","C_Plain","E_Belt","IL","Midwest","MN/WI","N_Plain","West"))
+# plot for sales region
+SReg_plot = function(dataframe, ymin = y_axis_min, ymax = y_axis_max, shift = y_label_shift){
+dataframe <- merge(df_SR_name,dataframe, by = "REGION_NAME")
+dataframe <- subset(dataframe,select = -c(REGION_NAME))
+p1<-  ggplot(dataframe, aes(y=yld_adv_sls, x=SR_Name, fill=comp_grp,label = round(yld_adv_sls, 1)))+
+      geom_bar( stat="identity", position = "dodge",width = 0.9, color = "black") +   
+      coord_cartesian(ylim = c(ymin, ymax)) + 
+      geom_text(aes(x = SR_Name, y = if_else(yld_adv_sls>0,yld_adv_sls+shift, yld_adv_sls-shift)),
+      #if_else(yld_adv_sls>0,yld_adv_sls+((max(yld_adv_sls)-min(yld_adv_sls))/20),
+                                                 #((max(yld_adv_sls)-min(yld_adv_sls))/20))), 
+      position = position_dodge(width = 1), size = 7, color = "black")+
+      scale_fill_manual(name="Comparision Group", 
+      labels=c("1"="11-25","2"="26-50","3"="51-100","4"="101 and up"),
+      values=c("1"= "#C5DDEC", "2"="#81CFEB",      
+                        "3"="#3E6AE1","4"= "#3100F5"))+
+      ylab("Yield Advantage(bu/acre)")+
+      geom_hline(yintercept=0) +
+      ggtitle("Yield Advantage by Sales Region")+
+      theme_bw()+
+    # scale_y_continuous(minor_breaks = seq(0,3, 0.25), breaks = seq(0, 3, 0.5))+
+      theme(strip.text.x = element_text(size = 5, face="bold",color= "blue3"),
+            legend.position = ("none"),
+            axis.title.x=element_blank(), 
+            axis.text.x=element_text(angle = 60 , size = 20,face = "bold",vjust = 0.5),
+            plot.title = element_text(size=30, face="bold", color= "royalblue3" , hjust = 0.5),
+            plot.margin=unit(c(1,1,1,1), "cm"),
+            panel.margin=unit(c(.5,.5,.5,.5), "cm"),
+            plot.background = element_rect(colour = "black",size =1),
+            axis.text.y=element_text(size=20, face = "bold"),
+            axis.title.y=element_text(size=25),
+            panel.grid.major.x = element_blank(),
+            panel.grid = element_line(colour ="gray",linetype = 2,size = 0.1))
+return(p1)
+}
+ 
+# plot by product rm group in one year
+RM_plot = function(dataframe, ymin = y_axis_min, ymax = y_axis_max, shift = y_label_shift){
+p1<-  ggplot(dataframe , aes(y=yld_adv_sls, x=Prod_RM_Group, fill=comp_grp,label = round(yld_adv_sls, 1)))+
+      geom_bar( stat="identity", position = "dodge",width = 0.9, color = "black") +  
+      coord_cartesian(ylim = c(ymin,ymax)) + 
+      geom_text(aes(x = Prod_RM_Group, y = if_else(yld_adv_sls>0,yld_adv_sls+shift, yld_adv_sls-shift)),
+      #if_else(yld_adv_sls>0,yld_adv_sls+((max(yld_adv_sls)-min(yld_adv_sls))/12),
+                                                 #((max(yld_adv_sls)-min(yld_adv_sls))/12))), 
+      position = position_dodge(width = 1), size = 7, color = "black")+
+      scale_fill_manual(name="Comparision Group", 
+      labels=c("1"="11-25","2"="26-50","3"="51-100","4"="101 and up"),
+      values=c("1"= "#C5DDEC", "2"="#81CFEB",      
+                        "3"="#3E6AE1","4"= "#3100F5"))+
+      ylab("Yield Advantage(bu/acre)")+
+      geom_hline(yintercept=0) +
+      ggtitle("Yield Advantage by Product RM Group")+
+      theme_bw()+
+    # scale_y_continuous(minor_breaks = seq(0,3, 0.25), breaks = seq(0, 3, 0.5))+
+      theme(strip.text.x = element_text(size = 4, face="bold",color= "blue3"),
+            legend.position = ("none"),
+            axis.title.x=element_blank(), 
+            axis.text.x=element_text(angle = 0 , size = 20,face = "bold",vjust = 0.5),
+            plot.title = element_text(size=30, face="bold", color= "royalblue3" , hjust = 0.5),
+            plot.margin=unit(c(1,1,1,1), "cm"),
+            panel.margin=unit(c(.5,.5,.5,.5), "cm"),
+            plot.background = element_rect(colour = "black",size =1),
+            axis.text.y=element_text(size=20, face = "bold"),
+            axis.title.y=element_text(size=25),
+            panel.grid.major.x = element_blank(),
+            panel.grid = element_line(colour ="gray",linetype = 2,size = 0.1))
+return(p1)
+}
+ 
+ 
+# plot by product age 
+Age_plot = function(dataframe, ymin = y_axis_min, ymax = y_axis_max, shift = y_label_shift){
+  # <- dataframe[PROJECTED_AGE_H != "NA",]
+  #dataframe<-dataframe[dataframe$PROJECTED_AGE_H %in% c("1","2","3","4","5","6","7+")]
+p1<-  ggplot(dataframe , aes(y=yld_adv_sls, x=PROJECTED_AGE_H, fill=comp_grp,label = round(yld_adv_sls, 1)))+ 
+      geom_bar( stat="identity", position = "dodge",width = 0.9, color = "black") + coord_cartesian(ylim = c(ymin, ymax)) +
+      geom_text(aes(x = PROJECTED_AGE_H, y = if_else(yld_adv_sls>0,yld_adv_sls+shift, yld_adv_sls-shift)), 
+      #if_else(yld_adv_sls>0,yld_adv_sls+((max(yld_adv_sls)-min(yld_adv_sls))/20),
+                                                 #((max(yld_adv_sls)-min(yld_adv_sls))/20))), 
+      position = position_dodge(width = 1), size = 7, color = "black")+
+      scale_fill_manual(name="Comparision Group", 
+      labels=c("1"="11-25","2"="26-50","3"="51-100","4"="101 and up"),
+      values=c("1"= "#C5DDEC", "2"="#81CFEB",      
+                        "3"="#3E6AE1","4"= "#3100F5"))+
+      ylab("Yield Advantage(bu/acre)")+
+      geom_hline(yintercept=0) +
+      ggtitle("Yield Advantage by Product Age")+
+      theme_bw()+
+    # scale_y_continuous(minor_breaks = seq(0,3, 0.25), breaks = seq(0, 3, 0.5))+
+      theme(strip.text.x = element_text(size = 5, face="bold",color= "blue3"),
+            legend.position = ("none"),
+            axis.title.x=element_blank(), 
+            axis.text.x=element_text(angle = 0 , size = 20,face = "bold",vjust = 0.5),
+            plot.title = element_text(size=30, face="bold", color= "royalblue3" , hjust = 0.5),
+            plot.margin=unit(c(1,1,1,1), "cm"),
+            panel.margin=unit(c(.5,.5,.5,.5), "cm"),
+            plot.background = element_rect(colour = "black",size =1),
+            axis.text.y=element_text(size=20, face = "bold"),
+            axis.title.y=element_text(size=25),
+            panel.grid.major.x = element_blank(),
+            panel.grid = element_line(colour ="gray",linetype = 2,size = 0.1))
+return(p1)
+}
+ 
+# plot by product rm and product age
+yr01_plot = function(dataframe, ymin = y_axis_min, ymax = y_axis_max, shift = y_label_shift){
+  if(nrow(dataframe) >= 1) {
+    dataframe <- dataframe %>% 
+    select(yld_delta, Prod_RM_Group, PROJECTED_AGE_H) %>% 
+    pivot_wider(names_from = PROJECTED_AGE_H, values_from = yld_delta)
+    if (!"0" %in% colnames(dataframe)) {
+      dataframe$`0` <- NA
+    } else if (!"1" %in% colnames(dataframe)) {
+      dataframe$`1` <- NA
+    }
+    dataframe <- dataframe %>% 
+    pivot_longer(names_to = "PROJECTED_AGE_H", cols = c("0", "1"), values_to = "yld_delta")
+    
+  }
+  
+  p <- ggplot(dataframe,aes(y=yld_delta, x=Prod_RM_Group, fill=PROJECTED_AGE_H,label = round(yld_delta, 1)))+
+        geom_bar( stat="identity", position = position_dodge(preserve = "single"),width = 0.9, color = "gray") +  coord_cartesian(ylim = c(ymin, ymax)) +  
+        geom_text(aes(x = Prod_RM_Group, y = if_else(yld_delta>0,yld_delta+shift, yld_delta-shift)), 
+          #if_else(yld_delta>0,yld_delta+((max(yld_delta)-min(yld_delta))/20),
+                                                  #((max(yld_delta)-min(yld_delta))/20))), 
+        position = position_dodge(width = 1), size = 7, color = "black")+
+        scale_fill_manual(name = "",
+                      labels=c("0"="Year0","1"="Year1"),
+                      values=c("0" = "#149A40","1"= "#33FA76"))+
+        ylab("Yield Advantage (bu/acre)")+
+        ggtitle("Yield Advantage for Yr 0 & 1 Products")+
+        geom_hline(yintercept=0) +
+        theme_bw()+
+        theme(strip.text.x = element_text(size = 5, face="bold",color= "blue3"),
+              legend.title = element_text(size = 20),
+              legend.text = element_text(size = 20),
+            #  legend.background = element_rect(linetype = "solid",color="black"),
+              legend.key.size = unit(1, 'lines'),
+              legend.position = ("bottom"),
+              axis.title.x=element_blank(), 
+              axis.text.x=element_text(angle = 0 , size = 20,face = "bold"),
+              plot.title = element_text(size=30, face="bold", color= "#149A40" , hjust = 0.5),
+              plot.margin=unit(c(1,1,1,1), "cm"),
+              panel.margin=unit(c(.5,.5,.5,.5), "cm"),
+              plot.background = element_rect(colour = "black",size =1),
+              axis.text.y=element_text(size=20, face = "bold"),
+              axis.title.y=element_text(size=25),
+              panel.grid.major.x = element_blank(),
+              panel.grid = element_line(colour ="gray",linetype = 2,size = 0.1))
+  return(p)
+}
+ 
+# plot by product
+Prod_plot = function(dataframe, ymin = y_axis_min, ymax = y_axis_max, shift = y_label_shift){
+p1<-  ggplot(dataframe , aes(y=yld_adv_sls, x=PRODUCT_NAME_Alias_H, fill=comp_grp,label = round(yld_adv_sls, 1)))+coord_cartesian(ylim = c(ymin, ymax)) + 
+      geom_bar( stat="identity", position = "dodge",width = 0.9, color = "black") +   
+      geom_text(aes(x = PRODUCT_NAME_Alias_H, y = if_else(yld_adv_sls>0,yld_adv_sls+ shift, yld_adv_sls-shift)),
+      #if_else(yld_adv_sls>0,yld_adv_sls+((max(yld_adv_sls)-min(yld_adv_sls))/20),
+                                                #((max(yld_adv_sls)-min(yld_adv_sls))/20))), 
+      position = position_dodge(width = 1), size = 7, color = "black")+
+      scale_fill_manual(name="Comparision Group", 
+      labels=c("1"="11-25","2"="26-50","3"="51-100","4"="101 and up"),
+      values=c("1"= "#C5DDEC", "2"="#81CFEB",      
+                        "3"="#3E6AE1","4"= "#3100F5"))+
+      ylab("Yield Advantage(bu/acre)")+
+      geom_hline(yintercept=0) +
+      ggtitle("Yield Advantage by Product")+
+      theme_bw()+
+    # scale_y_continuous(minor_breaks = seq(0,3, 0.25), breaks = seq(0, 3, 0.5))+
+      theme(strip.text.x = element_text(size = 5, face="bold",color= "blue3"),
+            legend.position = ("none"),
+            axis.title.x=element_blank(), 
+            axis.text.x=element_text(angle = 60 , size = 20,face = "bold",vjust = 0.5),
+            plot.title = element_text(size=30, face="bold", color= "royalblue3" , hjust = 0.5),
+            plot.margin=unit(c(1,1,1,1), "cm"),
+            panel.margin=unit(c(.5,.5,.5,.5), "cm"),
+            plot.background = element_rect(colour = "black",size =1),
+            axis.text.y=element_text(size=20, face = "bold"),
+            axis.title.y=element_text(size=25),
+            panel.grid.major.x = element_blank(),
+            panel.grid = element_line(colour ="gray",linetype = 2,size = 0.1))
+return(p1)
+}
+```
+ 
+ 
+ 
+```{r tables by sales region etc}
+# table by sales region
+SReg_table = function(dataframe,p, original_df){
+dataframe <- merge(df_SR_name,dataframe, by = "REGION_NAME")
+dataframe <- subset(dataframe,select = -c(comp_grp,REGION_NAME))
+ 
+if (p==2023)
+  
+{
+  if (nrow(dataframe)==0){
+cat(paste("No data available by sales region in", "2023,", "number of location <= 10")) } else{ 
+  dataframe <- rbind(dataframe,original_df %>% 
+    transmute(
+      SR_Name = "Grand Total",
+      yld_adv_sls = mean(Yield_Diff, na.rm = T) %>% round(1),
+      win_rate_sls = ((sum(Win_Lose)/n())*100 )%>% round(1),
+      data_points= n(),
+      moisture_adv_sls = mean(MST_Diff, na.rm = T) %>% round(1),
+      # comparisons_won = sum(Win_Lose),
+      num_of_locations = length(unique(BR_FIELD_NAME)),
+      check_yield = mean( YIELD_H, na.rm = T) %>% round(1)
+    ) %>% distinct() )
+  dataframe <- dataframe[order(dataframe$SR_Name),]
+  
+  setnames(dataframe,c("Sales Region","Yield Advantage","Win Percentage","Num of Comparisons","Moisture Delta","Num of Locs","Check Yield"))
+  setcolorder(dataframe,c(1,6,4,5,7,2,3))
+  last_row = nrow(dataframe)
+  kable(dataframe,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
+                        add_header_above(c("2023 Sales Region Data"=7), bold = T, background = "myblue3") %>% 
+                        row_spec(0,bold = T) %>% row_spec(last_row, color = 'blue') %>% column_spec(2,width = "4em") %>%
+                        column_spec(3:4,width = "6.5em") %>%
+                        column_spec(5,width = "3.5em") %>% column_spec(6,width = "5em") %>%
+                        column_spec(1,width = "8em",border_left = TRUE) %>%
+                        column_spec(7,width = "5em",border_right = TRUE)
+  
+}}
+  else{
+ 
+ 
+if (nrow(dataframe)==0){
+cat(paste("No data available by sales region in", "2023,", "number of location <= 10")) } else{ 
+  dataframe <- rbind(dataframe,original_df %>% 
+    transmute(
+      SR_Name = "Grand Total",
+      yld_adv_sls = mean(Yield_Diff, na.rm = T) %>% round(1),
+      win_rate_sls = ((sum(Win_Lose)/n())*100 )%>% round(1),
+      data_points= n(),
+      comparisons_won = sum(Win_Lose),
+      num_of_locations = length(unique(BR_FIELD_NAME)),
+      check_yield = mean( YIELD_H, na.rm = T) %>% round(1)
+    ) %>% distinct() )
+  dataframe <- dataframe[order(dataframe$SR_Name),]
+  
+  setnames(dataframe,c("2023 Sales Region","Yield Advantage","Win Percentage","Num of Comparisons","Comparisons Won","Num of Locs","Check Yield"))
+  setcolorder(dataframe,c(1,6,4,5,7,2,3))
+  last_row = nrow(dataframe)
+  kable(dataframe,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
+                        add_header_above(c("Sales Region Data"=7), bold = T, background = "myblue3") %>% 
+                        row_spec(0,bold = T) %>% row_spec(last_row, color = 'blue') %>% column_spec(2,width = "4em") %>%
+                        column_spec(3:4,width = "6.5em") %>%
+                        column_spec(5,width = "3.5em") %>% column_spec(6,width = "5em") %>%
+                        column_spec(1,width = "8em",border_left = TRUE) %>%
+                        column_spec(7,width = "5em",border_right = TRUE) 
+ 
+}
+ 
+}
+ 
+}
+ 
+# plot by product rm
+RM_table = function(dataframe,z,original_df){
+dataframe <- subset(dataframe,select = -comp_grp)
+ 
+ 
+ 
+if (z==2023){
+ 
+if (nrow(dataframe)==0){
+cat(paste("No data available by product RM in", "2023,", "number of location <= 10")) } else{ 
+  df <- rbind(dataframe,original_df %>% 
+    transmute(
+      Prod_RM_Group = "Grand Total",
+      yld_adv_sls = mean(Yield_Diff, na.rm = T) %>% round(1),
+      win_rate_sls = ((sum(Win_Lose)/n())*100 )%>% round(1),
+      data_points= n(),
+      # comparisons_won = sum(Win_Lose),
+      moisture_adv_sls = mean(MST_Diff, na.rm = T) %>% round(1),
+      num_of_locations = length(unique(BR_FIELD_NAME)),
+      check_yield = mean( YIELD_H, na.rm = T) %>% round(1)
+    ) %>% distinct())
+    #dataframe <- dataframe[order(dataframe$Product_RM_Group),]
+  setnames(df,c("Product RM Group","Yield Advantage","Win Percentage","Num of Comparisons","Moisture Delta","Num of Locs","Check Yield"))
+  setcolorder(df,c(1,6,4,5,7,2,3))
+  last_row = nrow(df)
+  df <- df[order(df$`Product RM Group`), ]
+  kable(df,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
+                        add_header_above(c("2023 Product RM Group Data"=7), bold = T, background = "myblue3") %>% 
+                        row_spec(0,bold = T) %>% row_spec(last_row, color = 'blue') %>%
+                        column_spec(2,width = "4.5em") %>%
+                        column_spec(3:4,width = "6.5em") %>%
+                        column_spec(5:6,width = "5em") %>%
+                        column_spec(1,width = "6em",border_left = TRUE) %>%
+                        column_spec(7,width = "5em",border_right = TRUE) 
+}}
+ 
+else{
+  if (nrow(dataframe)==0){
+cat(paste("No data available by product RM in", "2023,", "number of location <= 10")) } else{ 
+  df <- rbind(dataframe,original_df %>% 
+    transmute(
+      Prod_RM_Group = "Grand Total",
+      yld_adv_sls = mean(Yield_Diff, na.rm = T) %>% round(1),
+      win_rate_sls = ((sum(Win_Lose)/n())*100 )%>% round(1),
+      data_points= n(),
+      comparisons_won = sum(Win_Lose),
+      num_of_locations = length(unique(BR_FIELD_NAME)),
+      check_yield = mean( YIELD_H, na.rm = T) %>% round(1)
+    ) %>% distinct())
+    #dataframe <- dataframe[order(dataframe$Product_RM_Group),]
+  setnames(df,c("Product RM Group","Yield Advantage","Win Percentage","Num of Comparisons","Comparisons Won","Num of Locs","Check Yield"))
+  setcolorder(df,c(1,6,4,5,7,2,3))
+  last_row = nrow(df)
+  df <- df[order(df$`Product RM Group`), ]
+  kable(df,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
+                        add_header_above(c("2023 Product RM Group Data"=7), bold = T, background = "myblue3") %>% 
+                        row_spec(0,bold = T) %>% row_spec(last_row, color = 'blue') %>%
+                        column_spec(2,width = "4.5em") %>%
+                        column_spec(3:4,width = "6.5em") %>%
+                        column_spec(5:6,width = "5em") %>%
+                        column_spec(1,width = "6em",border_left = TRUE) %>%
+                        column_spec(7,width = "5em",border_right = TRUE) 
+  
+  
+}
+}
+}
+ 
+# table by product rm across years
+RM_table_year = function(dataframe,y,original_df){
+dataframe <- subset(dataframe,select = -comp_grp)
+if ( y==2023) {
+ 
+if (nrow(dataframe)==0){
+cat(paste0("No data available by product RM in ", y, ", number of location <= 10")) } else if(nrow(generate_summary_tables(df.five.years, by = "Prod_RM_Group")) == 0 & y == "2019-2023") {
+  cat(paste("No data available by product RM in", "2019-2023,", "number of location <= 10"))
+} else{ 
+  df <- rbind(dataframe,original_df %>% 
+    transmute(
+      Prod_RM_Group = "Grand Total",
+      yld_adv_sls = mean(Yield_Diff, na.rm = T) %>% round(1),
+      win_rate_sls = ((sum(Win_Lose)/n())*100 )%>% round(1),
+      data_points= n(),
+      moisture_adv_sls = mean(MST_Diff, na.rm = T) %>% round(1),
+      num_of_locations = length(unique(BR_FIELD_NAME)),
+      check_yield = mean( YIELD_H, na.rm = T) %>% round(1)
+    ) %>% distinct())
+  h1 <- paste(y,"Product RM Group Data",sep=" ")
+  myheader <- c(h1 = 7)
+  names(myheader) <- c(h1)
+  setnames(df,c("Product RM Group","Yield Advantage","Win Percentage","Num of Comparisons","Moisture Delta","Num of Locs","Check Yield"))
+  setcolorder(df,c(1,6,4,5,7,2,3))
+  last_row = nrow(df)
+  df <- df[order(df$`Product RM Group`), ]
+  kable(df,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
+                        add_header_above(header = myheader,bold = T, background = "myblue3") %>% 
+                        row_spec(0,bold = T) %>% row_spec(last_row, color = 'blue') %>%
+                        column_spec(2,width = "4.5em") %>%
+                        column_spec(3:4,width = "6.5em") %>%
+                        column_spec(5:6,width = "5em") %>%
+                        column_spec(1,width = "6em",border_left = TRUE) %>%
+                        column_spec(7,width = "5em",border_right = TRUE) 
+}}
+else{
+  
+  
+  if (nrow(dataframe)==0){
+cat(paste0("No data available by product RM in ", y, ", number of location <= 10")) } else if(nrow(generate_summary_tables(df.five.years, by = "Prod_RM_Group")) == 0 & y == "2019-2023") {
+  cat(paste("No data available by product RM in", "2019-2023,", "number of location <= 10"))
+} else{ 
+  df <- rbind(dataframe,original_df %>% 
+    transmute(
+      Prod_RM_Group = "Grand Total",
+      yld_adv_sls = mean(Yield_Diff, na.rm = T) %>% round(1),
+      win_rate_sls = ((sum(Win_Lose)/n())*100 )%>% round(1),
+      data_points= n(),
+      comparisons_won = sum(Win_Lose),
+      num_of_locations = length(unique(BR_FIELD_NAME)),
+      check_yield = mean( YIELD_H, na.rm = T) %>% round(1)
+    ) %>% distinct())
+  h1 <- paste(y,"Product RM Group Data",sep=" ")
+  myheader <- c(h1 = 7)
+  names(myheader) <- c(h1)
+  setnames(df,c("Product RM Group","Yield Advantage","Win Percentage","Num of Comparisons","Comparisons Won","Num of Locs","Check Yield"))
+  setcolorder(df,c(1,6,4,5,7,2,3))
+  last_row = nrow(df)
+  df <- df[order(df$`Product RM Group`), ]
+  kable(df,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
+                        add_header_above(header = myheader,bold = T, background = "myblue3") %>% 
+                        row_spec(0,bold = T) %>% row_spec(last_row, color = 'blue') %>%
+                        column_spec(2,width = "4.5em") %>%
+                        column_spec(3:4,width = "6.5em") %>%
+                        column_spec(5:6,width = "5em") %>%
+                        column_spec(1,width = "6em",border_left = TRUE) %>%
+                        column_spec(7,width = "5em",border_right = TRUE) 
+  
+  
+  
+}
+}
+}
+ 
+ 
+# table by age
+Age_table = function(dataframe){
+dataframe <- subset(dataframe,PROJECTED_AGE_H != "",select = -comp_grp)
+ 
+ 
+if (nrow(dataframe) == 0) {
+  cat(paste("No data available by product age in", "2023,", "number of location <= 10"))
+} else {
+  dataframe$PROJECTED_AGE_H <- as.factor(dataframe$PROJECTED_AGE_H)
+  #dataframe$PROJECTED_AGE_H<- factor(dataframe$PROJECTED_AGE_H, levels = c("1","2","3","4","5","6","7+"))
+  dataframe <- dataframe[order(dataframe$PROJECTED_AGE_H),]
+  setnames(dataframe,c("Age","Yield Advantage","Win Percentage","Num of Comparisons","Moisture Delta","Num of Locs","Check Yield"))
+  setcolorder(dataframe,c(1,6,4,5,7,2,3))
+  kable(dataframe,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
+                        add_header_above(c("2023 Product Age Data"=7), bold = T, background = "myblue3") %>% 
+                        row_spec(0,bold = T) %>% 
+                        column_spec(2:4,width = "6em") %>%
+                        column_spec(3,width = "7em") %>%
+                        column_spec(5:6,width = "5.5em") %>%
+                        column_spec(1,width = "3em",border_left = TRUE) %>%
+                        column_spec(7,width = "5em",border_right = TRUE) 
+}
+ 
+}
+ 
+ 
+# table by product rm and age
+yr01_table = function(dataframe){
+dataframe <- subset(dataframe,select = -comp_grp)
+if(nrow(dataframe) == 0) {
+  cat(paste("No data available by product RM and product age 0, 1 in", "2023,", "\n number of location <= 10"))
+} else {
+  dataframe$PROJECTED_AGE_H <- as.factor(dataframe$PROJECTED_AGE_H)
+  #dataframe <- dataframe %>% dplyr :: arrange(Prod_RM_Group,Prod_RM_Group)
+  dataframe <- dataframe[order(dataframe$Prod_RM_Group),]
+  #dataframe$PROJECTED_AGE_H<- factor(dataframe$PROJECTED_AGE_H, levels = c("1","2","3","4","5","6","7+"))
+  dataframe <- dataframe[order(dataframe$PROJECTED_AGE_H),]
+  setnames(dataframe,c("Prod RM Group","Age","Yield Advantage","Win Percentage","Num of Comparisons","Moisture Delta","Num of Locs","Check Yield"))
+  setcolorder(dataframe,c(1,2,7,5,6,8,3,4))
+  kable(dataframe,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
+                add_header_above(c("Year 0 and 1 Product Data"=8), bold = T, background = "myblue3") %>% 
+                        row_spec(0,bold = T) %>% column_spec(2,width = "2.1em") %>%
+                        column_spec(3,width = "3.6em") %>%
+                        column_spec(7,width = "4.9em") %>%  column_spec(6,width = "3.2em") %>%
+                        column_spec(4:5,width = "6.5em") %>%
+                        column_spec(1,width = "5.1em",border_left = TRUE) %>%
+                        column_spec(8,width = "5.6em",border_right = TRUE) 
+}
+ 
+}
+```
+ 
+ 
+\pagebreak
+ 
+<!-- \LARGE __Commercial Dekalb Performance vs Pioneer__ -->
+\section{2019-2023 Dekalb vs Pioneer By Product RM}
+ 
+\vspace{0.5em}
+ 
+<!-- \Large __2022 All Trait Comparisons - `r format(Sys.time(), '%m/%d/%y')`__ -->
+\subsection{All Trait Comparisons}
+ 
+\vspace{0.5em}
+ 
+\large __All Comm Trial Types using +2/-2 day RM difference__
+ 
+\vspace{0.5em}
+ 
+<!-- \large __Previous Year Comparison__ -->
+ 
+\vspace{0.5em}
+ 
+```{r data}
+date_to_week_mapping <- s3read_using(
+  read.csv, 
+  bucket = "bay-breeding-np-nadit-635590664227",
+  object = "projects/nabd/commercial_report/corn/inputfiles/commercial_2023/corn_date_to_week_mapping.csv",
+  stringsAsFactors = F
+)
+generate_current_week_filename <- function(bucket = "bay-breeding-np-nadit-635590664227", folder, date_to_week_mapping) {
+  
+  this_week <- date_to_week_mapping %>% 
+    filter(
+      date == format(Sys.time(), "%Y-%m-%d") 
+    )
+  this_week <- this_week[1, 2]
+  ####################################################################################
+  # overwrite this week for testing. To DO: this line will be comment out
+  #this_week <- "week99"
+  ####################################################################################
+  list_objects <- get_bucket_df(bucket = bucket,
+           prefix = folder)
+  keys <- list_objects$Key
+  keys_no_extension <- tools::file_path_sans_ext(keys)
+  key <- keys[str_sub(keys_no_extension, -6, -1) == this_week] #Attention: when this_week is 6 characters, ie.'week00', 'week01', 'week02', 'week03' etc. need to uncomment this line
+ # key <- keys[str_sub(keys_no_extension, -7, -1) == this_week] # when this_week is 7 characters: 'week0-1', 'week0-2'
+  if(length(key) == 1) {
+    return(key)
+  } else if (length(key) > 1) {
+    stop("mutiple week data available")
+  }
+  return(key)
+}
+# file_name_current <- generate_current_week_filename(folder = "projects/nabd/commercial_report/corn/corn_H2H_2023_weeklydata/",
+#                                             date_to_week_mapping = date_to_week_mapping)
+ 
+file_name <- generate_current_week_filename(folder = "projects/nabd/commercial_report/corn/corn_H2H_2023_weeklydata/",
+                                            date_to_week_mapping = date_to_week_mapping)
+ 
+file_name_previous <- generate_current_week_filename(folder = "projects/nabd/commercial_report/corn/corn_H2H_2022_weeklydata/",
+                                                     date_to_week_mapping = date_to_week_mapping)
+ 
+file_name_previous_previous <- generate_current_week_filename(folder = "projects/nabd/commercial_report/corn/corn_H2H_2021_weeklydata/",
+                                                     date_to_week_mapping = date_to_week_mapping)
+ 
+file_name_previous_4years <- generate_current_week_filename(folder = "projects/nabd/commercial_report/corn/corn_H2H_2020_weeklydata/",
+                                                      date_to_week_mapping = date_to_week_mapping)
+ 
+file_name_previous_5years <- generate_current_week_filename(folder = "projects/nabd/commercial_report/corn/corn_H2H_2019_weeklydata/",
+                                                      date_to_week_mapping = date_to_week_mapping)
+ 
+# current year data: 2023
+df<- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name,
+              stringsAsFactors = F,
+              )
+              )
+ 
+#df <- df[0, ]
+df <- df[Yld_Diff_Less100_flag == T & (RM_Diff_2_Flag == T | RM_Diff_2_Flag == 'TRUE')]
+df.d.p <- df[BRAND_GROUP_H == 'Dekalb' & BRAND_GROUP_C == 'Pioneer']
+df.rm.d.p <- generate_summary_tables_moisture(df.d.p, by = "Prod_RM_Group")
+ 
+```
+ 
+```{r}
+# previous year data:2022
+if(length(file_name_previous) == 0) {
+  df.previous <- df[0, ]
+} else {
+  df.previous<- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous,
+              stringsAsFactors = F))
+  
+}
+df.previous <- df.previous[Yld_Diff_Less100_flag == T]
+df.previous.d.p <- df.previous[BRAND_GROUP_H == 'Dekalb' & BRAND_GROUP_C == 'Pioneer']
+df.rm.previous.d.p<- generate_summary_tables(df.previous.d.p, "Prod_RM_Group")
+```
+ 
+```{r}
+# previous previous year data:2021
+if(length(file_name_previous_previous) == 0) {
+  df.previous.previous <- df[0, ]
+} else {
+  df.previous.previous <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_previous,
+              stringsAsFactors = F))
+}
+ 
+df.previous.previous <- df.previous.previous[Yld_Diff_Less100_flag == T]
+ 
+# previous 4 year data:2020
+if(length(file_name_previous_4years) == 0) {
+  df.previous.4years <- df[0, ]
+} else {
+  df.previous.4years <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_4years,
+              stringsAsFactors = F))
+}
+ 
+df.previous.4years <- df.previous.4years[Yld_Diff_Less100_flag == T]
+ 
+# previous 5 year data:2019
+if(length(file_name_previous_5years) == 0) {
+  df.previous.5years <- df[0, ]
+} else {
+  df.previous.5years <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_5years,
+              stringsAsFactors = F))
+}
+ 
+df.previous.5years <- df.previous.5years[Yld_Diff_Less100_flag == T]
+ 
+
+# Create a list of data tables/frames you want to bind
+list_of_data <- list(
+  df %>% 
+    select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C),
+  df.previous %>% 
+    select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C),
+  df.previous.previous %>% 
+    select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C),
+  df.previous.4years %>% 
+    select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C),
+  df.previous.5years %>% 
+    select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
 )
 
-# Loop over the array and install each package with its specified version
-for package in "${packages[@]}"; do
-    R -e "install.packages('$package', repos = 'https://cloud.r-project.org/')"
-done
+# Use rbindlist to bind all data together
+df.five.years <- rbindlist(list_of_data)
+df.five.years.d.p <- df.five.years[BRAND_GROUP_H == 'Dekalb' & BRAND_GROUP_C == 'Pioneer',] 
+df.rm.five.years.d.p <- generate_summary_tables(df.five.years.d.p, "Prod_RM_Group")
+```
 
-echo "Packages installed successfully."
+```{r fig.height=8, fig.width=20}
+grid.arrange(RM_plot(df.rm.d.p)+y,RM_plot(df.rm.previous.d.p)+y.previous, RM_plot(df.rm.five.years.d.p) + y.overall + theme(plot.title = element_text(size = 25, face = "bold")) ,ncol=3)
+```
+```{r}
+RM_table_year(df.rm.d.p,2023,df.d.p)
+RM_table_year(df.rm.previous.d.p,2022,df.previous.d.p)
+RM_table_year(df.rm.five.years.d.p, "2019-2023", df.five.years.d.p)
