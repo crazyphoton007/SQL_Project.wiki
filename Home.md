@@ -1,3 +1,11 @@
-> tinytex:::install_fonts()
-Error in get(name, envir = asNamespace(pkg), inherits = FALSE) : 
-  object 'install_fonts' not found
+RUN echo "ubuntu    ALL=NOPASSWD: ALL" >> /etc/sudoers
+
+RUN sudo apt-get update
+
+
+RUN sudo apt-get install build-essential -y
+RUN R --no-save -e "install.packages(c('ggpubr'))"
+RUN R --no-save -e "install.packages(c('kableExtra'))"
+RUN R --no-save -e "install.packages('tinytex')"
+
+RUN R --no-save -e "remotes::install_github('cvarrichio/rowr')"
