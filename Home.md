@@ -1,5 +1,4 @@
-Quitting from lines 844-890 (commercial-report_rm1_3_without_comment.Rmd) 
-Error in getindex(x, names(x)[xcols]) : 
-  Internal error: index 'BRAND_GROUP_CBRAND_GROUP_H' exists but is invalid
-Calls: <Anonymous> ... eval -> eval -> [ -> [.data.table -> bmerge -> getindex
-Execution halted
+dfs_list <- list(df, df.previous, df.previous.previous, df.previous.4years, df.previous.5years)
+df.five.years <- do.call(rbind, lapply(dfs_list, function(x) {
+  x[, c("BR_FIELD_NAME", "YIELD_H", "Yield_Diff", "Win_Lose", "Prod_RM_Group", "BRAND_GROUP_H", "BRAND_NAME_C", "BRAND_GROUP_C")]
+}))
