@@ -1,60 +1,65 @@
----
-title: "NA Corn Commercial Product Performance Review"
-subtitle: North America Corn
-date: "`r format(Sys.time(), '%B, %d %Y')`"
-header-includes: 
-  - \usepackage{makecell}   
-  - \usepackage{trimspaces}  
-  - \usepackage{environ} 
-  - \usepackage{threeparttable}
-  - \usepackage{varwidth}
-  - \usepackage{tabu}
-  - \usepackage{pdflscape}
-  - \usepackage{colortbl}
-  - \usepackage{wrapfig}
-  - \usepackage{multirow}
-  - \usepackage{float}
-  - \usepackage{xcolor}
-  - \usepackage{titling}
-  - \usepackage{array}
-  - \pretitle{\begin{center}\Large\includegraphics[width=4cm]{bayer_logo.png}\\[\bigskipamount]}
-  - \posttitle{\end{center}}
-  - \usepackage{fancyhdr}
-  - \pagestyle{fancy}
-  - \fancyhf{}
-  - \rhead{\includegraphics[width = .05\textwidth]{bayer_logo.png}}
-  - \fancyhead[CO,CE]{\textcolor{red}{Bayer Crop Science Confidential}}
-output: 
-  pdf_document:
-    latex_engine: xelatex
-always_allow_html: yes
-mainfont: Arial
-fontsize: 12pt 
-toc: false
-indent: true 
-geometry: margin=0.7in
----
+output file: commercial-report_rm2_2_with_comment.knit.md
 
-\definecolor{table1}{HTML}{D9DFE1}
-\definecolor{table2}{HTML}{C5DDEC}
-\definecolor{table3}{HTML}{81CFEB}
-\definecolor{table4}{HTML}{3E6AE1}
-\definecolor{table5}{HTML}{3100F5}
-\definecolor{myblue3}{HTML}{DAE5F9}
+/opt/conda/bin/pandoc +RTS -K512m -RTS commercial-report_rm2_2_with_comment.knit.md --to latex --from markdown+autolink_bare_uris+tex_math_single_backslash --output commercial-report_rm2_2_with_comment.tex --lua-filter /usr/local/lib/R/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /usr/local/lib/R/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --self-contained --highlight-style tango --pdf-engine xelatex --variable graphics --include-in-header /tmp/RtmptZB0C8/rmarkdown-str32a17e9ab25e.html --include-in-header /tmp/RtmptZB0C8/rmarkdown-str32a15523d3c8.html 
+tlmgr update --all --self
+tlmgr: package repository https://mirror.mwt.me/ctan/systems/texlive/tlnet (verified)
+tlmgr install: package already present: texlive-scripts
+! Package fontspec Error: The font "Arial" cannot be found.
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, comment = '')
+! kpathsea: Running mktextfm Arial
+! /home/ubuntu/.TinyTeX/texmf-dist/web2c/mktexnam: Could not map source abbreviation  for Arial.
+! /home/ubuntu/.TinyTeX/texmf-dist/web2c/mktexnam: Need to update ?
+! mktextfm: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1; ; nonstopmode; input Arial
+! This is METAFONT, Version 2.71828182 (TeX Live 2023) (preloaded base=mf)
 
-# Only need to load the libraries, not install them
-library(readxl)
-library(tidyverse)
-library(data.table) 
-library(bit64)
-library(ggplot2)
-library(xtable)
-library(gridExtra)
-library(kableExtra)
-library(ggpubr)
-library(grid)
-library(aws.s3)
-options(scipen=999) 
+! /home/ubuntu/.TinyTeX/texmf-dist/web2c/mktexnam: Could not map source abbreviation  for Arial.
+! /home/ubuntu/.TinyTeX/texmf-dist/web2c/mktexnam: Need to update ?
+! mktextfm: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1; ; nonstopmode; input Arial
+! This is METAFONT, Version 2.71828182 (TeX Live 2023) (preloaded base=mf)
+
+! /home/ubuntu/.TinyTeX/texmf-dist/web2c/mktexnam: Need to update ?
+! mktextfm: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1; ; nonstopmode; input Arial
+! This is METAFONT, Version 2.71828182 (TeX Live 2023) (preloaded base=mf)
+
+! mktextfm: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1; ; nonstopmode; input Arial
+! This is METAFONT, Version 2.71828182 (TeX Live 2023) (preloaded base=mf)
+
+! This is METAFONT, Version 2.71828182 (TeX Live 2023) (preloaded base=mf)
+
+! kpathsea: Running mktexmf Arial
+
+! ! I can't find file `Arial'.
+! <*> ...=ljfour; mag:=1; ; nonstopmode; input Arial
+
+! <*> ...=ljfour; mag:=1; ; nonstopmode; input Arial
+
+! Please type another input file name
+! ! Emergency stop.
+! <*> ...=ljfour; mag:=1; ; nonstopmode; input Arial
+
+! ! Emergency stop.
+! <*> ...=ljfour; mag:=1; ; nonstopmode; input Arial
+
+! <*> ...=ljfour; mag:=1; ; nonstopmode; input Arial
+
+! Transcript written on mfput.log.
+
+! grep: Arial.log: No such file or directory
+
+! mktextfm: `mf-nowin -progname=mf \mode:=ljfour; mag:=1; ; nonstopmode; input Arial' failed to make Arial.tfm.
+
+! kpathsea: Appending font creation commands to missfont.log.
+
+Error: LaTeX failed to compile commercial-report_rm2_2_with_comment.tex. See https://yihui.org/tinytex/r/#debugging for debugging tips. See commercial-report_rm2_2_with_comment.log for more info.
+Execution halted
+
+No LaTeX installation detected (LaTeX is required to create PDF output). You should install a LaTeX distribution for your platform: https://www.latex-project.org/get/
+
+  If you are not sure, you may install TinyTeX in R: tinytex::install_tinytex()
+
+  Otherwise consider MiKTeX on Windows - http://miktex.org
+
+  MacTeX on macOS - https://tug.org/mactex/
+  (NOTE: Download with Safari rather than Chrome _strongly_ recommended)
+
+  Linux: Use system package manager
