@@ -15,7 +15,7 @@ packages <- c(
 
 # Create a function to check the version
 get_package_version <- function(pkg_name) {
-  package_version(pkg_name)$version
+  packageDescription(pkg_name)$Version
 }
 
 # Use lapply to get the versions
