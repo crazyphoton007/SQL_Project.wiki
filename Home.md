@@ -1,7 +1,12 @@
-#!/bin/bash
-
-echo "ubuntu    ALL=NOPASSWD: ALL" | sudo tee -a /etc/sudoers
-sudo apt-get update
-sudo apt-get install build-essential -y
-R --no-save -e "install.packages(c('ggpubr', 'kableExtra', 'tinytex'))"
-R --no-save -e "remotes::install_github('cvarrichio/rowr')"
+ERROR: configuration failed for package ‘systemfonts’
+* removing ‘/usr/local/lib/R/site-library/systemfonts’
+Warning in install.packages :
+  installation of package ‘systemfonts’ had non-zero exit status
+ERROR: dependency ‘systemfonts’ is not available for package ‘svglite’
+* removing ‘/usr/local/lib/R/site-library/svglite’
+Warning in install.packages :
+  installation of package ‘svglite’ had non-zero exit status
+ERROR: dependency ‘svglite’ is not available for package ‘kableExtra’
+* removing ‘/usr/local/lib/R/site-library/kableExtra’
+Warning in install.packages :
+  installation of package ‘kableExtra’ had non-zero exit status
