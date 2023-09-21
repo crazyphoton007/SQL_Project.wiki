@@ -1,16 +1,8 @@
-df$Yield_Diff <- as.numeric(df$Yield_Diff)
-df$Win_Lose <- as.numeric(df$Win_Lose)
-df$MST_Diff <- as.numeric(df$MST_Diff)
-df$YIELD_H <- as.numeric(df$YIELD_H)
-
-
-# Check for conflicts
-# If you find any, rename or remove them
-# For example:
-# df <- ...     # Rename this variable to something else
-
-# Corrected code
-df$Yield_Diff <- as.numeric(df$Yield_Diff)
-df$Win_Lose <- as.numeric(df$Win_Lose)
-df$MST_Diff <- as.numeric(df$MST_Diff)
-df$YIELD_H <- as.numeric(df$YIELD_H)
+Quitting from lines 862-942 (commercial-report_rm2_2_with_comment.Rmd) 
+Error in `[.data.table`(.df, , `:=`(c("yld_adv_sls", "win_rate_sls", "data_points",  : 
+  REAL() can only be applied to a 'numeric', not a 'character'
+Calls: <Anonymous> ... generate_summary_tables_moisture -> [ -> [.data.table
+In addition: Warning message:
+In do_once((if (is_R_CMD_check()) stop else warning)("The function xfun::isFALSE() will be deprecated in the future. Please ",  :
+  The function xfun::isFALSE() will be deprecated in the future. Please consider using base::isFALSE(x) or identical(x, FALSE) instead.
+Execution halted
