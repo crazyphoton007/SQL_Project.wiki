@@ -1,75 +1,26 @@
-   Proposal to Upgrade and Integrate R Scripts and Rmarkdown   
+ood [morning/afternoon/evening], everyone.
 
-  files 
+I'd like to provide a brief update on our Belpw project. As of now, we've made significant progress, and I'll walk you through the key points.
 
-  
+Project Objective:
+Our primary objective is to streamline the process of generating North American commercial product performance reports using R scripts and R Markdown.
 
-Objective: 
+Completed Tasks:
 
-Create a single R script and R Markdown script to generate current NA corn commercial product performance reports from year to year. 
+Upgrade to Latest R4.2 Version (14 hr): We've successfully upgraded to R4.2, ensuring that our code is compatible with the latest R version.
+Current Focus:
+2. Design New Workflow and Establish Good Coding Practices (16 hr): We're currently working on revamping our workflow. This includes reviewing existing R and R Markdown files, identifying deprecated functions/packages, and implementing good coding practices for better maintainability.
 
-The main objective of this proposal is to ensure the given R scripts and Rmarkdown files are compatible with the latest version of R and streamline the process to render respective Rmarkdown files based on the parameters passed to the R scripts. 
+Next Steps:
+3. Integrate R Files and R Markdown Files (60 hr): Once our new workflow is in place, we'll integrate all Rmd files into a single dynamic Rmd file. This will enable us to generate reports for specific years by executing R scripts with appropriate parameters.
 
-  
+Project Outcome:
+Our ultimate goal remains unchanged: to efficiently generate North American commercial product performance reports. We're consolidating our code into one R script and one R Markdown script. The R script will handle data processing and pass data frames as parameters to the R Markdown file, ensuring year-to-year report generation without code modifications.
 
-Strategy: 
+Future Iterations:
+After integration, we're open to feedback and future iterations. We're also developing a user guide for running R scripts with various parameters to make report generation seamless for the team.
 
- 
+In Conclusion:
+Our project is on track, and we're committed to delivering an efficient and user-friendly solution that aligns with the latest R version and accommodates future changes.
 
-Upgrade to Latest R4.2 Version  and current code is working  (14 hr) 
-
-Install the latest version of R and necessary R packages. 
-
-Test each R script and Rmarkdown file in the new version. 
-
-Make necessary changes to ensure compatibility. 
-
- 
-
-Design new workflow and establish good coding practice (16 hr) 
-
-Review all provided R and Rmarkdown files to understand their current structure and establish new workflow. 
-
-Identify deprecated functions or packages. 
-
- 
-
-Integrate R Files and Rmarkdown Files (60 hr) 
-
-Implement new workflow and based on that integrate all Rmd files into single dynamic Rmd file. 
-
-Ensure that when an R file is executed with specific parameters, it correctly renders the associated Rmarkdown file and gives the expected result of that specific year. 
-
-Outcome 
-
-The project is specific for to generate NA commercial product performance reports in the future 
-
- To integrate current code into only one R script and a R Markdown script that can generate different reports  
-
-The data will be processed in the R script and pass the necessary data frames as parameters to the R markdown file to create a proper report 
-
-The R markdown script must be generic enough to handle reports from year to year without any change 
-
- 
-
- 
-
- 
-
- 
-
-       4.  Iterations (Future) 
-
-Make necessary iterations based on feedback. 
-
-Create a user guide that outlines how to run the R scripts with different parameters to generate the desired reports. 
-
- 
-
-  
-
-  
-
- 
-
- 
+Thank you for your attention. If you have any questions or need more details, please feel free to ask.
