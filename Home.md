@@ -1,18 +1,76 @@
-Quitting from lines 933-1015 [unnamed-chunk-19] (commercial-report_rm2_2_with_comment.Rmd)
-Error in `[.data.table`:
-! When i is a data.table (or character vector), the columns to join by must be specified using 'on=' argument (see ?data.table), by keying x (i.e. sorted, and, marked as sorted, see ?setkey), or by sharing column names between x and i (i.e., a natural join). Keyed joins might have further speed benefits on very large data due to x being sorted in RAM.
-Backtrace:
- 1. base::rbind(...)
- 4. data.table:::`[.data.table`(...)
-Execution halted
+if(length(file_name_previous) == 0) {
+  df.previous <- df[0, ]
+} else {
+  df.previous<- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous,
+              stringsAsFactors = F))
+  
+}
+df.previous <- df.previous[Yld_Diff_Less100_flag == T]
+df.previous.d.p <- df.previous[BRAND_GROUP_H == 'Dekalb' & BRAND_GROUP_C == 'Pioneer']
+df.rm.previous.d.p<- generate_summary_tables(df.previous.d.p, "Prod_RM_Group")
+```
+ 
+```{r}
+# previous previous year data:2021
+if(length(file_name_previous_previous) == 0) {
+  df.previous.previous <- df[0, ]
+} else {
+  df.previous.previous <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_previous,
+              stringsAsFactors = F))
+}
+ 
+df.previous.previous <- df.previous.previous[Yld_Diff_Less100_flag == T]
+ 
+# previous 4 year data:2020
+if(length(file_name_previous_4years) == 0) {
+  df.previous.4years <- df[0, ]
+} else {
+  df.previous.4years <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_4years,
+              stringsAsFactors = F))
+}
+ 
+df.previous.4years <- df.previous.4years[Yld_Diff_Less100_flag == T]
+ 
+# previous 5 year data:2019
+if(length(file_name_previous_5years) == 0) {
+  df.previous.5years <- df[0, ]
+} else {
+  df.previous.5years <- data.table(s3read_using(FUN = read.csv,
+              bucket = "bay-breeding-np-nadit-635590664227",
+              object = file_name_previous_5years,
+              stringsAsFactors = F))
+}
+ 
+df.previous.5years <- df.previous.5years[Yld_Diff_Less100_flag == T]
+ 
+ 
+df.five.years <- df %>%
+  select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C) %>%
+  bind_rows(
+    df.previous %>%
+      select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
+  ) %>%
+  bind_rows(
+    df.previous.previous %>%
+      select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
+  ) %>%
+  bind_rows(
+    df.previous.4years %>%
+      select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
+  ) %>%
+  bind_rows(
+    df.previous.5years %>%
+      select(BR_FIELD_NAME, YIELD_H, Yield_Diff, Win_Lose, Prod_RM_Group, BRAND_GROUP_H, BRAND_NAME_C, BRAND_GROUP_C)
+  )
 
-No LaTeX installation detected (LaTeX is required to create PDF output). You should install a LaTeX distribution for your platform: https://www.latex-project.org/get/
 
-  If you are not sure, you may install TinyTeX in R: tinytex::install_tinytex()
-
-  Otherwise consider MiKTeX on Windows - http://miktex.org
-
-  MacTeX on macOS - https://tug.org/mactex/
-  (NOTE: Download with Safari rather than Chrome _strongly_ recommended)
-
-  Linux: Use system package manager
+df.five.years.d.p <- df.five.years[BRAND_GROUP_H == 'Dekalb' & BRAND_GROUP_C == 'Pioneer',]
+  
+ 
+df.rm.five.years.d.p <- generate_summary_tables(df.five.years.d.p, "Prod_RM_Group")
