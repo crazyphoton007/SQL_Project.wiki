@@ -1,26 +1,17 @@
-# install.packages("aws.s3")
-
-library(rmarkdown)
-library(aws.s3)
-library(tidyverse)
-Sys.setenv(TZ = "America/Chicago")
-date_to_week_mapping <- s3read_using(
-  read.csv, 
-  bucket = "bay-breeding-np-nadit-635590664227",
-  object = "projects/nabd/commercial_report/corn/inputfiles/commercial_2023/corn_date_to_week_mapping.csv",
-  stringsAsFactors = F
-)
-this_week <- date_to_week_mapping %>% 
-  filter(
-    date == format(Sys.time(), "%Y-%m-%d") 
-  )
-this_week <- this_week[1, 2]
-
-# overwrite this week for testing : WARNING - make sure to comment this out
-#this_week <- "week99"
-
-st=format(Sys.time(), "%b_%d_%Y")
-outfile = paste0("NA_2023_Corn_Commercial_Product_Performance_Report_RM2_2_",st, "_", this_week, ".pdf")
-rmarkdown::render("commercial-report_rm2_2_with_comment.Rmd", output_format = "pdf_document",
-                  output_file = paste0("outputfiles_2023/commercial_2023/", outfile),
-                  envir = new.env())
+> library(aws.s3)
+> library(tidyverse)
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to create bus connection: Host is down
+── Attaching packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse 1.2.1 ──
+✔ tibble  3.0.3     ✔ purrr   0.3.2
+✔ tidyr   1.1.2     ✔ dplyr   1.0.2
+✔ readr   1.3.1     ✔ stringr 1.4.0
+✔ tibble  3.0.3     ✔ forcats 0.4.0
+Error: package or namespace load failed for ‘tidyverse’:
+ .onAttach failed in attachNamespace() for 'tidyverse', details:
+  call: value[[3L]](cond)
+  error: Package ‘purrr’ version 0.3.5 cannot be unloaded:
+ Error in unloadNamespace(package) : namespace ‘purrr’ is imported by ‘rstatix’, ‘ggpubr’, ‘usethis’, ‘broom’, ‘modelr’, ‘tidyr’ so cannot be unloaded
+In addition: Warning message:
+In system("timedatectl", intern = TRUE) :
+  running command 'timedatectl' had status 1
