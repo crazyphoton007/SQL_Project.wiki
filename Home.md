@@ -1,23 +1,17 @@
-# Load necessary library
-install.packages("devtools")
-library(devtools)
+output file: commercial-report_rm2_2_with_comment.knit.md
 
-# List of packages and their versions
-packages <- c(
-  "readxl" = "1.3.1",
-  "tidyverse" = "1.2.1",
-  "data.table" = "1.12.8",
-  "bit64" = "0.9-7",
-  "ggplot2" = "3.1.1",
-  "xtable" = "1.8-4",
-  "gridExtra" = "2.3",
-  "kableExtra" = "1.2.1",
-  "ggpubr" = "0.4.0",
-  "aws.s3" = "0.3.12"
-)
+! LaTeX Error: Option clash for package ulem.
 
-# Install each package with its version
-for (pkg in names(packages)) {
-  version <- packages[pkg]
-  devtools::install_version(pkg, version = version)
-}
+Error: LaTeX failed to compile commercial-report_rm2_2_with_comment.tex. See https://yihui.org/tinytex/r/#debugging for debugging tips. See commercial-report_rm2_2_with_comment.log for more info.
+Execution halted
+
+No LaTeX installation detected (LaTeX is required to create PDF output). You should install a LaTeX distribution for your platform: https://www.latex-project.org/get/
+
+  If you are not sure, you may install TinyTeX in R: tinytex::install_tinytex()
+
+  Otherwise consider MiKTeX on Windows - http://miktex.org
+
+  MacTeX on macOS - https://tug.org/mactex/
+  (NOTE: Download with Safari rather than Chrome _strongly_ recommended)
+
+  Linux: Use system package manager
