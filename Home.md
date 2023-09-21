@@ -1,40 +1,13 @@
-# Install the devtools package if it isn't already
-if (!requireNamespace("devtools", quietly = TRUE)) {
-  install.packages("devtools")
-}
-
-# Load the devtools package
-library(devtools)
-
-# List of packages and their respective versions
-packages_to_install <- list(
-  kableExtra = "1.2.1",
-  gridExtra = "2.3",
-  xtable = "1.8-4",
-  bit64 = "0.9-7",
-  bit = "1.1-14",
-  data.table = "1.12.8",
-  readxl = "1.3.1",
-  tinytex = "0.26",
-  forcats = "0.4.0",
-  stringr = "1.4.0",
-  dplyr = "1.0.2",
-  purrr = "0.3.2",
-  readr = "1.3.1",
-  tidyr = "1.1.2",
-  tibble = "3.0.3",
-  tidyverse = "1.2.1",
-  aws.s3 = "0.3.12",
-  ggpubr = "0.4.0",
-  ggplot2 = "3.1.1",
-  rmarkdown = "1.12"
-)
-
-# Iterate through the list and install each package-version combination
-for (package in names(packages_to_install)) {
-  version <- packages_to_install[[package]]
-  install_version(package, version = version, dependencies = TRUE)
-}
-
-# Print a message when done
-cat("All specified package versions have been installed.\n")
+Error in paste0("NA_2023_Corn_Commercial_Product_Performance_Report_RM2_2_",  : 
+  object 'this_week' not found
+> rmarkdown::render("commercial-report_rm2_2_with_comment.Rmd", output_format = "pdf_document",
++                   output_file = paste0("outputfiles_2023/commercial_2023/", outfile),
++                   envir = new.env())
+Error in get(method, envir = home) : 
+  lazy-load database '/usr/local/lib/R/site-library/rmarkdown/R/rmarkdown.rdb' is corrupt
+In addition: Warning messages:
+1: In .registerS3method(fin[i, 1], fin[i, 2], fin[i, 3], fin[i, 4],  :
+  restarting interrupted promise evaluation
+2: In get(method, envir = home) :
+  restarting interrupted promise evaluation
+3: In get(method, envir = home) : internal error -3 in R_decompress1
