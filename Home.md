@@ -1,17 +1,18 @@
-# Initializing an empty data frame with the desired columns
-df.five.years <- data.frame(BR_FIELD_NAME=character(0), 
-                            YIELD_H=numeric(0), 
-                            Yield_Diff=numeric(0), 
-                            Win_Lose=character(0), 
-                            Prod_RM_Group=character(0), 
-                            BRAND_GROUP_H=character(0), 
-                            BRAND_NAME_C=character(0), 
-                            BRAND_GROUP_C=character(0), 
-                            stringsAsFactors=FALSE)
+Quitting from lines 933-1015 [unnamed-chunk-19] (commercial-report_rm2_2_with_comment.Rmd)
+Error in `[.data.table`:
+! When i is a data.table (or character vector), the columns to join by must be specified using 'on=' argument (see ?data.table), by keying x (i.e. sorted, and, marked as sorted, see ?setkey), or by sharing column names between x and i (i.e., a natural join). Keyed joins might have further speed benefits on very large data due to x being sorted in RAM.
+Backtrace:
+ 1. base::rbind(...)
+ 4. data.table:::`[.data.table`(...)
+Execution halted
 
-# Appending each data frame's selected rows to df.five.years
-df.five.years <- rbind(df.five.years, df[c("BR_FIELD_NAME", "YIELD_H", "Yield_Diff", "Win_Lose", "Prod_RM_Group", "BRAND_GROUP_H", "BRAND_NAME_C", "BRAND_GROUP_C")])
-df.five.years <- rbind(df.five.years, df.previous[c("BR_FIELD_NAME", "YIELD_H", "Yield_Diff", "Win_Lose", "Prod_RM_Group", "BRAND_GROUP_H", "BRAND_NAME_C", "BRAND_GROUP_C")])
-df.five.years <- rbind(df.five.years, df.previous.previous[c("BR_FIELD_NAME", "YIELD_H", "Yield_Diff", "Win_Lose", "Prod_RM_Group", "BRAND_GROUP_H", "BRAND_NAME_C", "BRAND_GROUP_C")])
-df.five.years <- rbind(df.five.years, df.previous.4years[c("BR_FIELD_NAME", "YIELD_H", "Yield_Diff", "Win_Lose", "Prod_RM_Group", "BRAND_GROUP_H", "BRAND_NAME_C", "BRAND_GROUP_C")])
-df.five.years <- rbind(df.five.years, df.previous.5years[c("BR_FIELD_NAME", "YIELD_H", "Yield_Diff", "Win_Lose", "Prod_RM_Group", "BRAND_GROUP_H", "BRAND_NAME_C", "BRAND_GROUP_C")])
+No LaTeX installation detected (LaTeX is required to create PDF output). You should install a LaTeX distribution for your platform: https://www.latex-project.org/get/
+
+  If you are not sure, you may install TinyTeX in R: tinytex::install_tinytex()
+
+  Otherwise consider MiKTeX on Windows - http://miktex.org
+
+  MacTeX on macOS - https://tug.org/mactex/
+  (NOTE: Download with Safari rather than Chrome _strongly_ recommended)
+
+  Linux: Use system package manager
